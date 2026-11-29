@@ -41,7 +41,7 @@ public class  MyTunesController implements Initializable {
     private TableColumn<Song, Integer> colLength;
 
     @FXML
-    private TextField txtSongTitle, txtArtist;
+    private TextField txtSong, txtArtist;
     @FXML
     private SongModel songModel;
 
@@ -66,6 +66,16 @@ public class  MyTunesController implements Initializable {
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
 
         tblViewSong.setItems(songModel.getObservableSongs());
+        //Lambda expressions
+        // When the user types in the title textfield, gets songs with that title and matching artists
+        txtSong.textProperty().addListener((obs, oldVal, newVal) ->
+                songModel.search(newVal, txtArtist.getText())
+        );
+
+        // When the user types in the artist textfield, gets songs with that artist and matching titles
+        txtArtist.textProperty().addListener((obs, oldVal, newVal) ->
+                songModel.search(txtSong.getText(), newVal)
+        );
     }
 
     private void displayError(Throwable t) {

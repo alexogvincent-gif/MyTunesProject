@@ -54,6 +54,33 @@ public class SongModel {
             }
         }
     }
+    public void search(String titleQuery, String artistQuery) {
+
+        //Makes the title search work even if it is empty or has capital letters
+        String title;
+        if (titleQuery == null) {
+            title = "";
+        } else {
+            title = titleQuery.toLowerCase().trim();
+        }
+
+
+        //Makes the artist search work even if it is empty or has capital letters
+        String artist;
+        if (artistQuery == null) {
+            artist = "";
+        } else {
+            artist = artistQuery.toLowerCase().trim();
+        }
+
+
+        //Only shows songs with both matching title and artist filters
+        filteredList.setPredicate(song -> {
+            boolean titleMatch = title.isEmpty() || song.getTitle().toLowerCase().contains(title);
+            boolean artistMatch = artist.isEmpty() || song.getArtist().toLowerCase().contains(artist);
+            return titleMatch && artistMatch;
+        });
+    }
 }
 
 
