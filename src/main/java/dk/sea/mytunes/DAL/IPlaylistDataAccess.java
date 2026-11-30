@@ -9,8 +9,6 @@ public interface IPlaylistDataAccess {
 
     List<Playlist> getAllPlaylists() throws Exception;
 
-    Playlist addPlaylist(Playlist newPlaylist) throws Exception;
-
     void updatePlaylist(Playlist playlist) throws Exception;
 
     void deletePlaylist(Playlist playlist) throws Exception;
