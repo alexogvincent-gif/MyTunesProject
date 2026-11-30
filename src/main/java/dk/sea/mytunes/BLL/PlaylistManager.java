@@ -16,7 +16,15 @@ public class PlaylistManager {
     public PlaylistManager() throws IOException {
         playlistDAO = new PlaylistDAO_DB();
     }
+    public List<Playlist> getAllPlaylists() throws Exception {
+        return playlistDAO.getAllPlaylists();
+    }
 
+    public List<Playlist> searchPlaylist(String query) throws Exception {
+        List<Playlist> allPlaylist = getAllPlaylists();
+        List<Playlist> searchResult = playlistSearcher.search(allPlaylist, query);
+    }
+;
     public Playlist createPlaylist(String name) throws Exception {
         if (name == null || name.isBlank()) {
             throw new Exception("Playlist name cannot be empty");
@@ -24,7 +32,5 @@ public class PlaylistManager {
         return playlistDAO.createPlaylist(name.trim());
     }
 
-    public List<Song> getPlaylistSongs(Playlist playlist) throws Exception {
-        return playlistDAO.getPlaylistSongs(playlist.getId());
-    }
+
 }
