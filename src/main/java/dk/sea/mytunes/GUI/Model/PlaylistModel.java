@@ -26,7 +26,7 @@ public class PlaylistModel {
     }
 
     public void createPlaylist(String playlistName) {
-        playlists.add(songManager.createPlaylist(playlistName));
+        playlists.add(playlistManager.createPlaylist(playlistName));
     }
 }
 
