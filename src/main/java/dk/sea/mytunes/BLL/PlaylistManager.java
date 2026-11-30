@@ -23,4 +23,8 @@ public class PlaylistManager {
         }
         return playlistDAO.createPlaylist(name.trim());
     }
+
+    public List<Song> getPlaylistSongs(Playlist playlist) throws Exception {
+        return playlistDAO.getPlaylistSongs(playlist.getId());
+    }
 }

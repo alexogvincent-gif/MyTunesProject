@@ -1,6 +1,8 @@
 package dk.sea.mytunes.DAL;
 
 import dk.sea.mytunes.BE.Playlist;
+import dk.sea.mytunes.BE.Song;
+
 import java.util.List;
 
 public interface IPlaylistDataAccess {
@@ -14,4 +16,7 @@ public interface IPlaylistDataAccess {
     void deletePlaylist(Playlist playlist) throws Exception;
 
     Playlist createPlaylist(String playlistName);
+
+
+    List<Song> getPlaylistSongs(int playlistId) throws Exception;
 }

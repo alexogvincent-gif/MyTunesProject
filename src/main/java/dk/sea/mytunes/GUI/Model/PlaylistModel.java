@@ -10,7 +10,7 @@ public class PlaylistModel {
     private PlaylistManager playlistManager;
     private PlaylistModel playlistModel;
     private ObservableList<Playlist> playlists = FXCollections.observableArrayList();
-    private ObservableList<Song> songs = FXCollections.observableArrayList();
+    private ObservableList<Song> playlistSongs = FXCollections.observableArrayList();
 
     public PlaylistModel (PlaylistManager playlistManager) {
         this.playlistManager = playlistManager;
@@ -26,7 +26,14 @@ public class PlaylistModel {
     }
 
     public void createPlaylist(String playlistName) throws Exception {
-        playlists.add(playlistManager.createPlaylist(playlistName));
+        Playlist playlistCreated = playlistManager.createPlaylist(playlistName);
+        playlists.add(playlistCreated);
     }
+
+    public void loadPlaylist(Playlist playlist) throws Exception {
+        playlistSongs.setAll(playlistManager.getPlaylistSongs(playlist));
+    }
+
+
 }
 
