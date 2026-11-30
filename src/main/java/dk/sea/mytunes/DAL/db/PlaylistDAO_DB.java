@@ -40,7 +40,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public Playlist addPlaylist(Playlist newPlaylist) throws Exception {
-        return null;
+
     }
 
     @Override
