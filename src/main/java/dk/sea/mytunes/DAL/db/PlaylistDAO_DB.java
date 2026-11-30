@@ -56,5 +56,20 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
     public Playlist createPlaylist(String playlistName) {
         return null;
     }
+
+    @Override
+    public List<Song> getPlaylistSongs(int playlistId) throws Exception {
+        return List.of();
+    }
+
+    @Override
+    public void addSongsToPlaylist(int id, int id1) {
+
+    }
+
+    @Override
+    public void removeSongFromPlaylist(int id, int id1) {
+
+    }
 }
 

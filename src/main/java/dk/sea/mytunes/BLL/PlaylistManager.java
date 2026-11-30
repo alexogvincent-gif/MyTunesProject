@@ -1,6 +1,7 @@
 package dk.sea.mytunes.BLL;
 
 import dk.sea.mytunes.BE.Playlist;
+import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
 import dk.sea.mytunes.DAL.db.PlaylistDAO_DB;
 
