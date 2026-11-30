@@ -19,6 +19,7 @@ import java.util.function.Consumer;
 
 public class NewSongController {
 
+
     private SongModel songModel;
 
     @FXML
