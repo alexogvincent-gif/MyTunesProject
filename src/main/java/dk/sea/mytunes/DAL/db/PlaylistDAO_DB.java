@@ -3,6 +3,7 @@ package dk.sea.mytunes.DAL.db;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
+import javafx.fxml.FXMLLoader;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -56,6 +57,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
     public Playlist createPlaylist(String playlistName) {
         return null;
     }
+
 
     @Override
     public List<Song> getPlaylistSongs(int playlistId) throws Exception {

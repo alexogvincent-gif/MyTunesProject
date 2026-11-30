@@ -1,6 +1,7 @@
 package dk.sea.mytunes.GUI.Controller;
 
 import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.GUI.Model.PlaylistModel;
 import dk.sea.mytunes.GUI.Model.SongModel;
 import dk.sea.mytunes.GUI.Styler;
 import javafx.event.ActionEvent;
@@ -44,6 +45,9 @@ public class  MyTunesController implements Initializable {
     private TextField txtSong, txtArtist;
     @FXML
     private SongModel songModel;
+
+    @FXML
+    private PlaylistModel playlistModel;
 
     private MediaPlayer currentPlayer;
 
@@ -102,6 +106,8 @@ public class  MyTunesController implements Initializable {
             displayError(e);
         }
     }
+
+
 
     public void btnClickDeleteSong(ActionEvent actionEvent) {
         Song selectedSong = tblViewSong.getSelectionModel().getSelectedItem();
@@ -187,6 +193,20 @@ public class  MyTunesController implements Initializable {
     }
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/newPlaylist.fxml"));
+            Parent root = fxmlLoader.load();
 
+            PlaylistController controller = fxmlLoader.getController();
+            controller.setPlaylistModel(playlistModel);
+
+            Stage stage = new Stage();
+            stage.setTitle("New Playlist");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+        } catch (Exception e) {
+            displayError(e);
+        }
     }
 }
