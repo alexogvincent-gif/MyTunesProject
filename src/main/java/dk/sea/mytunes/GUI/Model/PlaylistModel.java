@@ -26,12 +26,22 @@ public class PlaylistModel {
     }
 
     public void createPlaylist(String playlistName) throws Exception {
-        Playlist playlistCreated = playlistManager.createPlaylist(playlistName);
-        playlists.add(playlistCreated);
+        Playlist createdPlaylist = playlistManager.createPlaylist(playlistName);
+        playlists.add(createdPlaylist);
     }
 
     public void loadPlaylist(Playlist playlist) throws Exception {
         playlistSongs.setAll(playlistManager.getPlaylistSongs(playlist));
+    }
+
+    public void addSongsToPlaylist(Playlist playlist, Song song) throws Exception {
+        playlistManager.addSongsToPlaylist(playlist, song);
+        playlistSongs.add(song);
+    }
+
+    public void removeSongFromPlaylist(Playlist playlist, Song song) {
+        playlistManager.removeSongFromPlaylist(playlist, song);
+        playlistSongs.remove(song);
     }
 
 

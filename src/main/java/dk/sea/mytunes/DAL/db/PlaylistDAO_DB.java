@@ -38,10 +38,6 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         return playlists;
     }
 
-    @Override
-    public Playlist addPlaylist(Playlist newPlaylist) throws Exception {
-        return null;
-    }
 
     @Override
     public void updatePlaylist(Playlist playlist) throws Exception {
