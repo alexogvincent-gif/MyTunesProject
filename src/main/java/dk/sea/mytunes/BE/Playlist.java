@@ -8,10 +8,6 @@ public class Playlist {
     private String name;
     private List<Song> songs;
 
-    public Playlist(int id, String name) {
-        this(id, name, new ArrayList<>());
-    }
-
     public Playlist(int id, String name, List<Song> songs) {
         this.id = id;
         this.name = name;
