@@ -15,7 +15,11 @@ public class Playlist {
     public Playlist(int id, String name, List<Song> songs) {
         this.id = id;
         this.name = name;
-        this.songs = (songs != null) ? songs : new ArrayList<>();
+        if (songs != null) {
+            this.songs = songs;
+        } else {
+            this.songs = new ArrayList<>();
+        }
     }
 
     public int getId() {return id;}
