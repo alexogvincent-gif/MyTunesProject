@@ -1,9 +1,7 @@
 package dk.sea.mytunes.BLL;
 
 import dk.sea.mytunes.BE.Playlist;
-import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
-import dk.sea.mytunes.DAL.ISongDataAccess;
 import dk.sea.mytunes.DAL.db.PlaylistDAO_DB;
 
 import java.io.IOException;
@@ -20,9 +18,11 @@ public class PlaylistManager {
         return playlistDAO.getAllPlaylists();
     }
 
-    public List<Playlist> searchPlaylist(String query) throws Exception {
-        List<Playlist> allPlaylist = getAllPlaylists();
-        List<Playlist> searchResult = playlistSearcher.search(allPlaylist, query);
+    public List<Playlist> searchPlaylist(List<Playlist> allPlaylist, String query) throws Exception {
+        List<Playlist> findAllPlaylist = getAllPlaylists();
+        List<Playlist> searchResult = searchPlaylist(findAllPlaylist, query);
+
+        return searchResult;
     }
 ;
     public Playlist createPlaylist(String name) throws Exception {
