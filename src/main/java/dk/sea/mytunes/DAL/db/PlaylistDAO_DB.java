@@ -7,6 +7,7 @@ import java.util.List;
 
 public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
+
     @Override
     public List<Playlist> getAllPlaylists() throws Exception {
         return List.of();
@@ -25,6 +26,11 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
 
+    }
+
+    @Override
+    public Playlist createPlaylist(String playlistName) {
+        return null;
     }
 }
 

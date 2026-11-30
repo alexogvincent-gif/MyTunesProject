@@ -12,4 +12,6 @@ public interface IPlaylistDataAccess {
     void updatePlaylist(Playlist playlist) throws Exception;
 
     void deletePlaylist(Playlist playlist) throws Exception;
+
+    Playlist createPlaylist(String playlistName);
 }

@@ -25,7 +25,7 @@ public class PlaylistModel {
         return playlistSongs;
     }
 
-    public void createPlaylist(String playlistName) {
+    public void createPlaylist(String playlistName) throws Exception {
         playlists.add(playlistManager.createPlaylist(playlistName));
     }
 }
