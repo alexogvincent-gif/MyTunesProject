@@ -32,7 +32,7 @@ public class PlaylistModel {
 
     }
     public void addPlaylist(Playlist newPlaylist) throws Exception {
-        Playlist addedPlaylist = playlistManager.add(newPlaylist);
+        Playlist addedPlaylist = playlistManager.createPlaylist(String.valueOf(newPlaylist));
        playlistsToBeViewed.add(addedPlaylist);
     }
 
