@@ -65,6 +65,8 @@ public class  MyTunesController implements Initializable {
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
 
+
+
         tblViewSong.setItems(songModel.getObservableSongs());
 
         txtSong.textProperty().addListener((obs, oldVal, newVal) ->
