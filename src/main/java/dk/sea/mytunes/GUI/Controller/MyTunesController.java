@@ -182,6 +182,7 @@ public class  MyTunesController implements Initializable {
             currentPlayer.stop();
             currentPlayer.dispose();
             currentPlayer = null;
+
         }
 
         // Error message if file cannot be found
