@@ -8,15 +8,15 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="724.0" prefWidth="1075.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.MyTunesController">
    <children>
       <TextField fx:id="txtSong" layoutX="51.0" layoutY="68.0" promptText="Search for songs" />
       <TextField fx:id="txtArtist" layoutX="51.0" layoutY="111.0" promptText="Search for artists" />
-      <Button fx:id="btnAddSong" layoutX="287.0" layoutY="55.0" mnemonicParsing="false" onAction="#btnClickAddSong" text="Add Song" />
-      <Button fx:id="btnDeleteSong" layoutX="274.0" layoutY="91.0" mnemonicParsing="false" onAction="#btnClickDeleteSong" text="Delete Song" />
+      <Button fx:id="btnAddSong" layoutX="289.0" layoutY="45.0" mnemonicParsing="false" onAction="#btnClickAddSong" text="Add Song" />
+      <Button fx:id="btnDeleteSong" layoutX="274.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickDeleteSong" text="Delete Song" />
       <Button fx:id="btnUpdateSong" layoutX="263.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickUpdateSong" text="Update Songs" />
       <TableView fx:id="tblViewSong" editable="true" layoutX="32.0" layoutY="166.0" prefHeight="477.0" prefWidth="393.0">
         <columns>
@@ -51,25 +51,25 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Label layoutX="157.0" layoutY="10.0" prefHeight="39.0" prefWidth="142.0" text="All song">
+      <Label alignment="CENTER" layoutX="150.0" layoutY="9.0" prefHeight="39.0" prefWidth="142.0" text="All song">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label layoutX="694.0" layoutY="29.0" prefHeight="39.0" prefWidth="247.0" text="Songs in Playlist">
+      <Label alignment="CENTER" layoutX="723.0" layoutY="29.0" prefHeight="39.0" prefWidth="170.0" text="Songs in Playlist">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Button fx:id="btnAddSongPlaylist" layoutX="810.0" layoutY="84.0" mnemonicParsing="false" onAction="#bntClickAddsSongPlaylist" text="Add Song to Playlist" />
+      <Button fx:id="btnAddSongPlaylist" layoutX="835.0" layoutY="84.0" mnemonicParsing="false" onAction="#bntClickAddsSongPlaylist" text="Add Song to Playlist" />
       <Button fx:id="btnRemoveSongPlaylist" layoutX="810.0" layoutY="124.0" mnemonicParsing="false" onAction="#bntClickRemoveSongPlaylist" text="Remove Song to Playlist" />
-      <HBox styleClass="player-bar" alignment="CENTER" spacing="22"
-            layoutX="250.0" layoutY="660.0" prefWidth="500.0" prefHeight="48.0">
+      <HBox alignment="CENTER" layoutX="250.0" layoutY="660.0" prefHeight="48.0" prefWidth="500.0" spacing="22" styleClass="player-bar">
          <children>
-            <Button fx:id="btnPlay" styleClass="icon-btn, play-btn" mnemonicParsing="false" onAction="#btnClickPlay" />
-            <Button fx:id="btnPause" styleClass="icon-btn, pause-btn" mnemonicParsing="false" onAction="#btnClickPause" />
-            <ProgressBar fx:id="progBar" progress="0.0" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            <Button fx:id="btnPlay" mnemonicParsing="false" onAction="#btnClickPlay" styleClass="icon-btn, play-btn" />
+            <Button fx:id="btnPause" mnemonicParsing="false" onAction="#btnClickPause" styleClass="icon-btn, pause-btn" />
+            <ProgressBar fx:id="progBar" maxWidth="Infinity" progress="0.0" HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
+      <Button fx:id="btnCreatePlaylist" layoutX="479.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickCreatePlaylist" text="Create Playlist" />
    </children>
 </AnchorPane>

@@ -66,13 +66,11 @@ public class  MyTunesController implements Initializable {
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
 
         tblViewSong.setItems(songModel.getObservableSongs());
-        //Lambda expressions
-        // When the user types in the title textfield, gets songs with that title and matching artists
+
         txtSong.textProperty().addListener((obs, oldVal, newVal) ->
                 songModel.search(newVal, txtArtist.getText())
         );
 
-        // When the user types in the artist textfield, gets songs with that artist and matching titles
         txtArtist.textProperty().addListener((obs, oldVal, newVal) ->
                 songModel.search(txtSong.getText(), newVal)
         );
@@ -194,5 +192,8 @@ public class  MyTunesController implements Initializable {
         if (currentPlayer != null && currentPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
             currentPlayer.pause();
         }
+    }
+
+    public void btnClickCreatePlaylist(ActionEvent actionEvent) {
     }
 }
