@@ -45,5 +45,9 @@ public class PlaylistModel {
     }
 
 
+    public void addSongToPlaylist(Playlist playlist, Song song) throws Exception {
+        playlistManager.addSongsToPlaylist(playlist, song);
+        playlistSongs.add(song);
+    }
 }
 

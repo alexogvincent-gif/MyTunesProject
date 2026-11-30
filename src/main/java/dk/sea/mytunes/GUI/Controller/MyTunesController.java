@@ -1,9 +1,11 @@
 package dk.sea.mytunes.GUI.Controller;
 
+import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.Model.PlaylistModel;
 import dk.sea.mytunes.GUI.Model.SongModel;
 import dk.sea.mytunes.GUI.Styler;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -43,10 +45,31 @@ public class  MyTunesController implements Initializable {
 
     @FXML
     private TextField txtSong, txtArtist;
+
     @FXML
     private SongModel songModel;
 
     @FXML
+    private TableView<Playlist> tblViewPlaylist;
+
+    @FXML
+    private TableColumn<Playlist, String> colTitle1;
+
+    @FXML
+    private TableView<Song> tblViewPlaylistSong;
+
+    @FXML
+    private TableColumn<Song, String> colTitlePlaylist;
+
+    @FXML
+    private TableColumn<Song, String> colArtistPlaylist;
+
+    @FXML
+    private TableColumn<Song, String> colCategoryPlaylist;
+
+    @FXML
+    private TableColumn<Song, Integer> colLengthPlaylist;
+
     private PlaylistModel playlistModel;
 
     private MediaPlayer currentPlayer;
@@ -106,8 +129,6 @@ public class  MyTunesController implements Initializable {
             displayError(e);
         }
     }
-
-
 
     public void btnClickDeleteSong(ActionEvent actionEvent) {
         Song selectedSong = tblViewSong.getSelectionModel().getSelectedItem();
@@ -193,18 +214,19 @@ public class  MyTunesController implements Initializable {
     }
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
+
+    }
+
+    @FXML
+    public void btnClickAddSongToPlaylist(ActionEvent actionEvent) {
+        Song song = tblViewSong.getSelectionModel().getSelectedItem();
+        Playlist playlist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+        if (song == null || playlist == null) {
+            displayError(new Exception("Select a song and a playlist first"));
+            return;
+        }
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/newPlaylist.fxml"));
-            Parent root = fxmlLoader.load();
-
-            PlaylistController controller = fxmlLoader.getController();
-            controller.setPlaylistModel(playlistModel);
-
-            Stage stage = new Stage();
-            stage.setTitle("New Playlist");
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            stage.show();
+            playlistModel.addSongToPlaylist(playlist, song);
         } catch (Exception e) {
             displayError(e);
         }
