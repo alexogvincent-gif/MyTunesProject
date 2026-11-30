@@ -11,3 +11,4 @@ public class PlaylistModel {
     private ObservableList<Song> songs = FXCollections.observableArrayList();
 
 }
+

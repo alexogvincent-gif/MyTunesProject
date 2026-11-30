@@ -138,17 +138,7 @@ public class  MyTunesController implements Initializable {
         }
     }
 
-    public void bntClickAddsSongPlaylist(ActionEvent primaryStage) {
-//
-//        Parent newSong = FXMLLoader.load((Objects.requireNonNull(Main.class.getResource("/dk/sea/mytunes/MyTunes.fxml"))));
-//        primaryStage.setTitle("MyTunes");
-//        primaryStage.setScene(new Scene(newSong, 995, 724));
-//        primaryStage.show();
-    }
 
-    public void bntClickRemoveSongPlaylist(ActionEvent actionEvent) {
-
-    }
     @FXML
 
     public void btnClickPlay(ActionEvent actionEvent) {
