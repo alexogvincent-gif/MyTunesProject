@@ -1,6 +1,7 @@
 package dk.sea.mytunes.BLL;
 
 import dk.sea.mytunes.BE.Playlist;
+import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
 import dk.sea.mytunes.DAL.db.PlaylistDAO_DB;
 
@@ -33,4 +34,20 @@ public class PlaylistManager {
     }
 
 
+    public List<Song> getPlaylistSongs(Playlist playlist) throws Exception {
+        return playlistDAO.getPlaylistSongs(playlist.getId());
+    }
+
+    public void addSongsToPlaylist(Playlist playlist, Song song) throws Exception {
+        for (Song s : playlistDAO.getPlaylistSongs(playlist.getId())) {
+            if (s.getId() == song.getId()) {
+                throw new Exception("Song already in the playlist");
+            }
+        }
+        playlistDAO.addSongsToPlaylist(playlist.getId(), song.getId());
+    }
+
+    public void removeSongFromPlaylist(Playlist playlist, Song song) {
+        playlistDAO.removeSongFromPlaylist(playlist.getId(), song.getId());
+    }
 }
