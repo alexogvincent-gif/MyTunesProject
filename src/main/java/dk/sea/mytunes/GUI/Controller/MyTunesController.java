@@ -195,5 +195,6 @@ public class  MyTunesController implements Initializable {
     }
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
+
     }
 }
