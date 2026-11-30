@@ -231,4 +231,7 @@ public class  MyTunesController implements Initializable {
             displayError(e);
         }
     }
+
+    public void btnClickRemoveSongFromPlaylist(ActionEvent actionEvent) {
+    }
 }
