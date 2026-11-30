@@ -13,7 +13,7 @@ public interface IPlaylistDataAccess {
 
     void deletePlaylist(Playlist playlist) throws Exception;
 
-    Playlist createPlaylist(String playlistName);
+    Playlist createPlaylist(String playlistName) throws Exception;
 
     List<Song> getPlaylistSongs(int playlistId) throws Exception;
 
