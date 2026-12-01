@@ -38,24 +38,51 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public void updatePlaylist(Playlist playlist) throws Exception {
+        String sql = "UPDATE Playlist SET Name=? WHERE Id=?";
+        try (Connection conn = dbConnector.getConnection()) {
+            PreparedStatement stmt = conn.prepareStatement(sql);
 
+            stmt.setString(1, playlist.getName());
+            stmt.setInt(2, playlist.getId());
+            stmt.executeUpdate();
+        }
     }
 
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
         String sql = "DELETE FROM Playlist WHERE Id = ?";
 
+        //Connects to the DB
         try (Connection conn = dbConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
+            //puts the id into the ? so it knows which one to delete
             stmt.setInt(1, playlist.getId());
             stmt.executeUpdate();
         }
     }
 
     @Override
-    public Playlist createPlaylist(String playlistName) {
-        return null;
+    public Playlist createPlaylist(String playlistName) throws Exception {
+        String sql = "INSERT INTO Playlist (Name) VALUES (?)";
+
+        //Connect to the DB
+        try (Connection conn = dbConnector.getConnection();
+             //Returns id of playlist
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            //Put playlist name into the DB
+            stmt.setString(1, playlistName);
+            stmt.executeUpdate();
+
+            //Gets the id that was just created
+            ResultSet rs = stmt.getGeneratedKeys();
+            int id = 0;
+            if (rs.next()) {
+                id = rs.getInt(1);
+            }
+
+            return new Playlist(id, playlistName, new ArrayList<>());
+        }
     }
 
 
