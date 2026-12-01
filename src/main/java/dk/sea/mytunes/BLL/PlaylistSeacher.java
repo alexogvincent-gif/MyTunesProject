@@ -12,7 +12,7 @@ public class PlaylistSeacher {
         List<Playlist> searchResult = new ArrayList<>();
 
         for (Playlist playlist : searchBase) {
-            if(compareToName(query, playlist) || compareToPlaylist(query, playlist))
+            if(compareToName(query, playlist))
             {
                 searchResult.add(playlist);
             }
@@ -21,13 +21,11 @@ public class PlaylistSeacher {
         return searchResult;
     }
 
-    private boolean compareToName(String query, Playlist song) {
-        return song.getName().toLowerCase().contains(query.toLowerCase());
+    private boolean compareToName(String query, Playlist playlist) {
+        return playlist.getName().toLowerCase().contains(query.toLowerCase());
     }
 
-    private boolean compareToPlaylist(String query, Playlist song) {
-        return song.getPlaylist().contains(query.toLowerCase());
-    }
+
 
 
 }

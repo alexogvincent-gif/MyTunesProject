@@ -2,6 +2,7 @@ package dk.sea.mytunes.GUI.Controller;
 
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.BLL.PlaylistManager;
 import dk.sea.mytunes.GUI.Model.PlaylistModel;
 import dk.sea.mytunes.GUI.Model.SongModel;
 import dk.sea.mytunes.GUI.Styler;
@@ -79,6 +80,7 @@ public class  MyTunesController implements Initializable {
     public MyTunesController(){
         try {
         songModel = new SongModel();
+        playlistModel = new PlaylistModel();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -103,6 +105,11 @@ public class  MyTunesController implements Initializable {
         txtArtist.textProperty().addListener((obs, oldVal, newVal) ->
                 songModel.search(txtSong.getText(), newVal)
         );
+
+        tblViewPlaylist.setItems(playlistModel.getPlaylistsToBeViewed());
+        tblViewPlaylistSong.setItems(playlistModel.getPlaylistSongs());
+
+        tblViewPlaylist.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> playlistModel.showSongsInPlaylist(newValue));
     }
 
     private void displayError(Throwable t) {
@@ -194,7 +201,7 @@ public class  MyTunesController implements Initializable {
                 return;
             }
             // Creates media and media player with media as param
-            Media media = new Media(file.toURI().toString());
+            Media media = new Media("/audio/" + file.toURI().toString());
             currentPlayer = new MediaPlayer(media);
 
             currentPlayer.setOnError(() -> {

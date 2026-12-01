@@ -5,12 +5,17 @@ import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
 import javafx.fxml.FXMLLoader;
 
+import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PlaylistDAO_DB implements IPlaylistDataAccess {
-    private DBConnector dbConnector;
+    private DBConnector dbConnector = new DBConnector();
+
+    public PlaylistDAO_DB() throws IOException {
+    }
+
 
     @Override
     public List<Playlist> getAllPlaylists() throws Exception {
@@ -28,9 +33,12 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
                 int id = rs.getInt("Id");
                 String name = rs.getString("Name");
-                List<Playlist> playlistList = (List<Playlist>) rs.getArray("Songs");
+             //   List<Playlist> playlistList = (List<Playlist>) rs.getArray("Songs");
 
-                Playlist playlist = new Playlist(id,name, playlistList);
+                //
+
+                Playlist playlist = new Playlist(id,name);
+                playlists.add(playlist);
             }
         }
         return playlists;
@@ -80,8 +88,8 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             if (rs.next()) {
                 id = rs.getInt(1);
             }
-
-            return new Playlist(id, playlistName, new ArrayList<>());
+            Playlist addedPlaylist = new Playlist(id,playlistName);
+            return addedPlaylist;
         }
     }
 

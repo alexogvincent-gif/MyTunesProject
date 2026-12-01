@@ -9,39 +9,47 @@ import javafx.collections.ObservableList;
 public class PlaylistModel {
     private PlaylistManager playlistManager;
     private PlaylistModel playlistModel;
-    private ObservableList<Playlist> playlists = FXCollections.observableArrayList();
-    private ObservableList<Song> playlistSongs = FXCollections.observableArrayList();
+    private ObservableList<Playlist> playlistsToBeViewed;
+    private ObservableList<Song> playlistSongs;
 
-    public PlaylistModel (PlaylistManager playlistManager) throws Exception {
-        this.playlistManager = playlistManager;
-        playlists.addAll(playlistManager.getAllPlaylists());
+
+    public PlaylistModel () throws Exception {
+        playlistManager = new PlaylistManager();
+
+        playlistsToBeViewed = FXCollections.observableArrayList();
+
+        playlistsToBeViewed.addAll(playlistManager.getAllPlaylists());
+
+        playlistSongs = FXCollections.observableArrayList();
     }
 
-    public ObservableList<Playlist> getPlaylists() {
-        return playlists;
+    public ObservableList<Playlist> getPlaylistsToBeViewed() {
+        return playlistsToBeViewed;
     }
 
     public ObservableList<Song> getPlaylistSongs() {
         return playlistSongs;
     }
 
-    public void createPlaylist(String playlistName) throws Exception {
-        Playlist createdPlaylist = playlistManager.createPlaylist(playlistName);
-        playlists.add(createdPlaylist);
+    public void showSongsInPlaylist(Playlist playlist){
+        playlistSongs.clear();
+        if(playlist != null){
+            playlistSongs.addAll(playlist.getSongs());
+        }
+    }
+
+    public void addPlaylist(Playlist newPlaylist) throws Exception {
+        Playlist addedPlaylist = playlistManager.createPlaylist(String.valueOf(newPlaylist));
+        playlistsToBeViewed.add(addedPlaylist);
     }
 
     public void loadPlaylist(Playlist playlist) throws Exception {
-        playlistSongs.setAll(playlistManager.getPlaylistSongs(playlist));
-    }
-
-    public void addSongsToPlaylist(Playlist playlist, Song song) throws Exception {
-        playlistManager.addSongsToPlaylist(playlist, song);
-        playlistSongs.add(song);
+        playlistSongs.setAll(playlistSongs);
     }
 
     public void removeSongFromPlaylist(Playlist playlist, Song song) {
         playlistManager.removeSongFromPlaylist(playlist, song);
-        playlistSongs.remove(song);
+        playlistSongs.remove(playlist);
     }
 
 
