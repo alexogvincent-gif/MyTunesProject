@@ -93,6 +93,7 @@ public class  MyTunesController implements Initializable {
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
+
         colPlaylistTitle.setCellValueFactory(new PropertyValueFactory<>("name"));
         colTitlePlaylist.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtistPlaylist.setCellValueFactory(new PropertyValueFactory<>("artist"));
