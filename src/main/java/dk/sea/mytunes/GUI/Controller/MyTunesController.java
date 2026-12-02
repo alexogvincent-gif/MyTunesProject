@@ -54,7 +54,7 @@ public class  MyTunesController implements Initializable {
     private TableView<Playlist> tblViewPlaylist;
 
     @FXML
-    private TableColumn<Playlist, String> colTitle1;
+    private TableColumn<Playlist, String> colPlaylistTitle;
 
     @FXML
     private TableView<Song> tblViewPlaylistSong;
@@ -93,7 +93,7 @@ public class  MyTunesController implements Initializable {
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
-        colTitle1.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colPlaylistTitle.setCellValueFactory(new PropertyValueFactory<>("name"));
         colTitlePlaylist.setCellValueFactory(new PropertyValueFactory<>("title"));
         colArtistPlaylist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategoryPlaylist.setCellValueFactory(new PropertyValueFactory<>("category"));
