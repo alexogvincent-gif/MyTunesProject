@@ -35,7 +35,8 @@ public class PlaylistManager {
 
 
     public List<Song> getPlaylistSongs(Playlist playlist) throws Exception {
-        return playlistDAO.getPlaylistSongs(playlist.getId());
+        playlist.setSongs(playlistDAO.getPlaylistSongs(playlist.getId()));
+        return playlist.getSongs();
     }
 
     public void addSongsToPlaylist(Playlist playlist, Song song) throws Exception {

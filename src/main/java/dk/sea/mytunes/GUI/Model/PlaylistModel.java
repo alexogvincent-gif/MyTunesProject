@@ -31,11 +31,12 @@ public class PlaylistModel {
         return playlistSongs;
     }
 
-    public void showSongsInPlaylist(Playlist playlist){
+    public void showSongsInPlaylist(Playlist playlist) throws Exception {
         playlistSongs.clear();
         if(playlist != null){
-            playlistSongs.addAll(playlist.getSongs());
+            playlistSongs.setAll(playlistManager.getPlaylistSongs(playlist));
         }
+
     }
 
     public void addPlaylist(Playlist newPlaylist) throws Exception {

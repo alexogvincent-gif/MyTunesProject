@@ -97,13 +97,25 @@ public class SongDAO_DB implements ISongDataAccess {
     @Override
     public void deleteSong(Song song) throws Exception {
         String sql = "DELETE FROM Song WHERE id = ?";
+        String sql2 = "DELETE FROM SongsInPlaylist WHERE SongId = ?";
 
+
+        try(Connection conn2 = dbConnector.getConnection();
+        PreparedStatement stmt2 = conn2.prepareStatement(sql2)){
+
+            stmt2.setInt(1,song.getId());
+            stmt2.executeUpdate();
+
+        }
         try (Connection conn = dbConnector.getConnection();
-        PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql)){
 
             stmt.setInt(1, song.getId());
             stmt.executeUpdate();
         }
+
+
+
     }
 }
 

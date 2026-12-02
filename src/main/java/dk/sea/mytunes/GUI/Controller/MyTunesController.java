@@ -75,6 +75,8 @@ public class  MyTunesController implements Initializable {
 
     private MediaPlayer currentPlayer;
 
+    private Song selectSong;
+
 
 
     public MyTunesController(){
@@ -93,7 +95,13 @@ public class  MyTunesController implements Initializable {
         colArtist.setCellValueFactory(new PropertyValueFactory<>("artist"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colLength.setCellValueFactory(new PropertyValueFactory<>("length"));
+
         colPlaylistTitle.setCellValueFactory(new PropertyValueFactory<>("name"));
+
+        colTitlePlaylist.setCellValueFactory(new PropertyValueFactory<>("title"));
+        colArtistPlaylist.setCellValueFactory(new PropertyValueFactory<>("artist"));
+        colCategoryPlaylist.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colLengthPlaylist.setCellValueFactory(new PropertyValueFactory<>("length"));
 
 
 
@@ -107,10 +115,28 @@ public class  MyTunesController implements Initializable {
                 songModel.search(txtSong.getText(), newVal)
         );
 
+        tblViewPlaylistSong.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            selectSong = newValue;
+
+        });
+
+        tblViewSong.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            selectSong = newValue;
+
+        });
+
         tblViewPlaylist.setItems(playlistModel.getPlaylistsToBeViewed());
         tblViewPlaylistSong.setItems(playlistModel.getPlaylistSongs());
 
-        tblViewPlaylist.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> playlistModel.showSongsInPlaylist(newValue));
+        tblViewPlaylist.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+
+
+            try {
+                playlistModel.showSongsInPlaylist(newValue);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
 
     private void displayError(Throwable t) {
@@ -178,10 +204,9 @@ public class  MyTunesController implements Initializable {
     @FXML
 
     public void btnClickPlay(ActionEvent actionEvent) {
-        Song selectedSong = tblViewSong.getSelectionModel().getSelectedItem();
 
         // Displays a message if no song is selected
-        if (selectedSong == null) {
+        if (selectSong == null) {
             displayError(new Exception("Please select a song first"));
             return;
         }
@@ -196,9 +221,9 @@ public class  MyTunesController implements Initializable {
 
         // Error message if file cannot be found
         try {
-            File file = new File("audio/" + selectedSong.getFilePath());
+            File file = new File("audio/" + selectSong.getFilePath());
             if (!file.exists()) {
-                displayError(new Exception("File not found: " + selectedSong.getFilePath()));
+                displayError(new Exception("File not found: " + selectSong.getFilePath()));
                 return;
             }
 

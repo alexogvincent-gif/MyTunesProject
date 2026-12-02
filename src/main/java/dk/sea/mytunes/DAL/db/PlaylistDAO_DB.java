@@ -1,5 +1,6 @@
 package dk.sea.mytunes.DAL.db;
 
+import com.microsoft.sqlserver.jdbc.SQLServerException;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
@@ -33,9 +34,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
                 int id = rs.getInt("Id");
                 String name = rs.getString("Name");
-             //   List<Playlist> playlistList = (List<Playlist>) rs.getArray("Songs");
 
-                //
 
                 Playlist playlist = new Playlist(id,name);
                 playlists.add(playlist);
@@ -96,12 +95,68 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public List<Song> getPlaylistSongs(int playlistId) throws Exception {
-        return List.of();
+        List<Song> songs = new ArrayList<>();
+        String sql = """
+                SELECT * FROM Song s
+                INNER JOIN SongsInPlaylist p ON s.Id = p.SongId
+                
+                WHERE PlaylistId = ?
+                
+                ORDER BY SortOrder
+                """;
+        try (Connection conn = dbConnector.getConnection()) {
+           PreparedStatement stmt = conn.prepareStatement(sql);
+
+           stmt.setInt(1,playlistId);
+           try(ResultSet rs = stmt.executeQuery()) {
+
+
+               while (rs.next()) {
+
+                   int id = rs.getInt("Id");
+                   String title = rs.getString("Title");
+                   String artist = rs.getString("Artist");
+                   String category = rs.getString("Category");
+                   int length = rs.getInt("Length");
+                   String filePath = rs.getString("filePath");
+
+                   Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
+                   songs.add(song);
+               }
+           }
+        }
+
+        return songs;
     }
 
     @Override
-    public void addSongsToPlaylist(int id, int id1) {
+    public void addSongsToPlaylist(int playlistId, int songId) throws Exception {
+         String sql = "INSERT INTO SongsInPlaylist (PlaylistId,SongId, SortOrder) VALUES ( ?, ?, ?)";
+         try (Connection conn = dbConnector.getConnection()) {
+             PreparedStatement stmt = conn.prepareStatement(sql);
 
+             stmt.setInt(1,playlistId);
+             stmt.setInt(2,songId);
+             stmt.setInt(3,getNextPosition(playlistId));
+
+             stmt.executeUpdate();
+         }
+         
+
+    }
+
+    private int getNextPosition(int playlistId) throws  Exception {
+        String sql = "SELECT MAX(SortOrder) FROM SongsInPlaylist WHERE PlaylistId = ?";
+        try (Connection conn = dbConnector.getConnection()) {
+            PreparedStatement stmt = conn.prepareStatement(sql);
+
+            stmt.setInt(1,playlistId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()){
+                return rs.getInt(1)+1;
+            }
+        }
+        return 0;
     }
 
     @Override
