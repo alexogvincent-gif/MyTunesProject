@@ -1,7 +1,7 @@
 package dk.sea.mytunes.GUI.Controller;
 
-import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.Model.SongModel;
+import dk.sea.mytunes.BE.Song;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -14,11 +14,16 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.function.Consumer;
 
 
 public class NewSongController {
 
+    private static final String AUDIO_FOLDER = "audio";
 
     private SongModel songModel;
 
@@ -55,30 +60,67 @@ public class NewSongController {
 
     @FXML
     public void btnClickFindFile(ActionEvent actionEvent) {
-
-        Stage mainStage = new Stage();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file");
-        fileChooser.getExtensionFilters().listIterator();
-        {
-            new FileChooser.ExtensionFilter("Audio files", "*.mp3");
-            File selectedFile = fileChooser.showOpenDialog(mainStage);
-            if (selectedFile != null) {
-                txtFilepath.setText(selectedFile.getAbsolutePath());
-                getDurationInSeconds(selectedFile, seconds ->{txtLength.setText(seconds + "");});
-            }
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Audio files", "*.mp3"));
 
+        Stage window = (Stage) txtFilepath.getScene().getWindow();
+        File chosenFile = fileChooser.showOpenDialog(window);
+
+        if (chosenFile != null) {
+            try {
+                Path audioFolder = Path.of(AUDIO_FOLDER);
+                Files.createDirectories(audioFolder);
+
+                Path newLocation = audioFolder.resolve(chosenFile.getName());
+
+                boolean alreadyInAudioFolder = chosenFile.toPath().toAbsolutePath().equals(newLocation.toAbsolutePath());
+
+                if (!alreadyInAudioFolder) {
+                    Files.copy(chosenFile.toPath(), newLocation, StandardCopyOption.REPLACE_EXISTING);
+                }
+
+                txtFilepath.setText(chosenFile.getName());
+
+                loadFileInfo(chosenFile);
+
+            } catch (IOException e) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setHeaderText("Could not copy file: " + e.getMessage());
+                alert.showAndWait();
+            }
         }
     }
 
-    private void getDurationInSeconds(File file, Consumer<Integer> onDurationReady) {
+    private void loadFileInfo(File file) {
         Media media = new Media(file.toURI().toString());
-        MediaPlayer tempPlayer = new MediaPlayer(media);
+        MediaPlayer player = new MediaPlayer(media);
 
-        tempPlayer.setOnReady(() -> {
+        player.setOnReady(() -> {
+            String title = (String) media.getMetadata().get("title");
+            String artist = (String) media.getMetadata().get("artist");
+            String category = (String) media.getMetadata().get("category");
+
+            if (title != null) {
+                txtSongTitle.setText(title);
+            }
+            else {
+                txtSongTitle.setText(file.getName());
+            }
+
+            if (artist != null) {
+                txtArtist.setText(artist);
+            }
+
+            if (category != null) {
+                txtCategory.setText(category);
+            }
+
             int seconds = (int) Math.round(media.getDuration().toSeconds());
-            onDurationReady.accept(seconds);
-            tempPlayer.dispose();
+            txtLength.setText(String.valueOf(seconds));
+
+            player.dispose();
         });
     }
 }
