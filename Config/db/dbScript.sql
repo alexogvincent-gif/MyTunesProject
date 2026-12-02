@@ -44,10 +44,10 @@ CREATE TABLE SongsInPlaylist (
 
 INSERT INTO Song (Title, Artist, Category, Length, FilePath)
 VALUES
-    ('Stand Tall', 'Lena Raine', 'Minecraft', '14', '\audio\song1.mp3'),
-    ('Left to Bloom','Lena Raine','Minecraft','13','song2.mp3'),
-    ('Infinite Amethyst','Lena Raina','Minecraft','12','song3.mp3'),
-    ('Wending','Lena Raine','Minecraft','11','song4.mp3'),
-    ('Ancestry','Lena Raine','Minecraft','10','song5.mp3')
+    ('Stand Tall', 'Lena Raine', 'Minecraft', 14, 'song1.mp3'),
+    ('Left to Bloom', 'Lena Raine', 'Minecraft', 13, 'song2.mp3'),
+    ('Infinite Amethyst', 'Lena Raine', 'Minecraft', 12, 'song3.mp3'),
+    ('Wending', 'Lena Raine', 'Minecraft', 11, 'song4.mp3'),
+    ('Ancestry', 'Lena Raine', 'Minecraft', 10, 'song5.mp3')
 
 

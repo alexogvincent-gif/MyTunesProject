@@ -195,13 +195,13 @@ public class  MyTunesController implements Initializable {
 
         // Error message if file cannot be found
         try {
-            File file = new File(selectedSong.getFilePath());
+            File file = new File("audio/" + selectedSong.getFilePath());
             if (!file.exists()) {
                 displayError(new Exception("File not found: " + selectedSong.getFilePath()));
                 return;
             }
-            // Creates media and media player with media as param
-            Media media = new Media("/audio/" + file.toURI().toString());
+
+            Media media = new Media(file.toURI().toString());
             currentPlayer = new MediaPlayer(media);
 
             currentPlayer.setOnError(() -> {

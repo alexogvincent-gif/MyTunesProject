@@ -1,5 +1,5 @@
 
-INSERT INTO Song (Title, Artist, Category, Duration, FilePath)
+INSERT INTO Song (Title, Artist, Category, Length, FilePath)
 VALUES
     ('Stand Tall', 'Lena Raine', 'Minecraft', '14', 'song1.mp3'),
     ('Left to Bloom','Lena Raine','Minecraft','13','song2.mp3'),
