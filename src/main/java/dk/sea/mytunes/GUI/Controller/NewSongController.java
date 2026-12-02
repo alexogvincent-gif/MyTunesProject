@@ -59,7 +59,7 @@ public class NewSongController {
         Stage mainStage = new Stage();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file");
-        fileChooser.getExtensionFilters().addAll();
+        fileChooser.getExtensionFilters().listIterator();
         {
             new FileChooser.ExtensionFilter("Audio files", "*.mp3");
             File selectedFile = fileChooser.showOpenDialog(mainStage);
