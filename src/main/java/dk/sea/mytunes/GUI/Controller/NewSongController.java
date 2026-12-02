@@ -93,17 +93,6 @@ public class NewSongController {
         }
     }
 
-    /*private void getDurationInSeconds(File file, Consumer<Integer> onDurationReady) {
-        Media media = new Media(file.toURI().toString());
-        MediaPlayer tempPlayer = new MediaPlayer(media);
-
-        tempPlayer.setOnReady(() -> {
-            int seconds = (int) Math.round(media.getDuration().toSeconds());
-            onDurationReady.accept(seconds);
-            tempPlayer.dispose();
-        });
-    }*/
-
     private void loadFileInfo(File file) {
         Media media = new Media(file.toURI().toString());
         MediaPlayer player = new MediaPlayer(media);
