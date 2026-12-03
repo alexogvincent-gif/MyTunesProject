@@ -28,6 +28,12 @@ import java.util.ResourceBundle;
 
 public class  MyTunesController implements Initializable {
     @FXML
+    public Button btnMoveSongUp;
+
+    @FXML
+    public Button btnMoveSongDown;
+
+    @FXML
     private TableView<Song> tblViewSong;
 
     @FXML
@@ -292,6 +298,35 @@ public class  MyTunesController implements Initializable {
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.show();
+        } catch (Exception e) {
+            displayError(e);
+        }
+    }
+
+    @FXML
+    public void btnClickMoveSongUp(ActionEvent actionEvent) {
+        System.out.println("clicked up");
+        moveSelectedSong(-1);
+    }
+
+    @FXML
+    public void btnClickMoveSongDown(ActionEvent actionEvent) {
+        moveSelectedSong(1);
+    }
+
+    private void moveSelectedSong(int direction) {
+        Playlist playlist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+        int index = tblViewPlaylistSong.getSelectionModel().getSelectedIndex();
+
+        if (playlist == null || index < 0) {
+            displayError(new Exception("Select a playlist and a song in it first"));
+            return;
+        }
+
+        try {
+            int newIndex = playlistModel.moveSong(playlist, index, direction);
+            tblViewPlaylist.getSelectionModel().select(playlist);
+            tblViewPlaylistSong.getSelectionModel().select(newIndex);
         } catch (Exception e) {
             displayError(e);
         }
