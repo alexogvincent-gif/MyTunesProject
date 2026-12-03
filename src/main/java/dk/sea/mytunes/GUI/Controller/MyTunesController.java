@@ -25,7 +25,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class  MyTunesController implements Initializable {
+public class MyTunesController implements Initializable {
     @FXML
     public Button btnMoveSongUp;
 
@@ -83,6 +83,8 @@ public class  MyTunesController implements Initializable {
 
     private Song selectSong;
 
+    private Playlist selectPlaylist;
+
 
 
     public MyTunesController(){
@@ -135,10 +137,10 @@ public class  MyTunesController implements Initializable {
         tblViewPlaylistSong.setItems(playlistModel.getPlaylistSongs());
 
         tblViewPlaylist.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-
+            selectPlaylist = newValue;
 
             try {
-                playlistModel.showSongsInPlaylist(newValue);
+                playlistModel.showSongsInPlaylist(selectPlaylist);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -178,7 +180,7 @@ public class  MyTunesController implements Initializable {
             Parent root = fxmlLoader.load();
 
             Stage stage = new Stage();
-            stage.setTitle("Conformation");
+            stage.setTitle("Confirmation");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
@@ -205,12 +207,13 @@ public class  MyTunesController implements Initializable {
             controller.setSongModel(songModel);
             controller.setSong(selectedSong);
 
-
             Stage stage = new Stage();
             stage.setTitle("Update Song");
             stage.setScene(Styler.createScene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.show();
+
+            tblViewPlaylist.getSelectionModel().clearSelection();
 
         } catch (Exception e) {
             displayError(e);
@@ -236,7 +239,6 @@ public class  MyTunesController implements Initializable {
 
         }
 
-        // Error message if file cannot be found
         try {
             File file = new File("audio/" + selectSong.getFilePath());
             if (!file.exists()) {
@@ -291,16 +293,15 @@ public class  MyTunesController implements Initializable {
     public void btnClickRemoveSongFromPlaylist(ActionEvent actionEvent) {
      Song selectedSong = tblViewPlaylistSong.getSelectionModel().getSelectedItem();
      Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
-     if (selectedSong !=null && selectedPlaylist != null ){
-         try {
-             playlistModel.removeSongFromPlaylist(selectedPlaylist, selectedSong);
-         } catch (Exception e) {
-             throw new RuntimeException(e);
-         }
 
-     }
+        if (selectedSong !=null && selectedPlaylist != null ) {
+            try {
+                playlistModel.removeSongFromPlaylist(selectedPlaylist, selectedSong);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
-
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
         try {
@@ -322,7 +323,6 @@ public class  MyTunesController implements Initializable {
 
     @FXML
     public void btnClickMoveSongUp(ActionEvent actionEvent) {
-        System.out.println("clicked up");
         moveSelectedSong(-1);
     }
 
@@ -351,8 +351,8 @@ public class  MyTunesController implements Initializable {
 
     @FXML
     public void btnClickDeletePlaylist(ActionEvent actionEvent) throws IOException {
-        Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
-        if (selectedPlaylist == null) {
+
+        if (selectPlaylist == null) {
             displayError(new Exception("Select a playlist first"));
         }
         else {
@@ -360,16 +360,17 @@ public class  MyTunesController implements Initializable {
             Parent root = fxmlLoader.load();
 
             Stage stage = new Stage();
-            stage.setTitle("Conformation");
+            stage.setTitle("Confirmation");
             stage.setScene(new Scene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.showAndWait();
             DeleteController controller = fxmlLoader.getController();
 
-            if(controller.isConfirmed()) {
+            if (controller.isConfirmed()) {
                 try {
-                    playlistModel.deletePlaylist(selectedPlaylist);
-                    ;
+                    playlistModel.deletePlaylist(selectPlaylist);
+                    tblViewPlaylist.getSelectionModel().clearSelection();
+
                 } catch (Exception e) {
                     displayError(e);
                 }
@@ -377,7 +378,6 @@ public class  MyTunesController implements Initializable {
             }
         }
     }
-
 }
 
 

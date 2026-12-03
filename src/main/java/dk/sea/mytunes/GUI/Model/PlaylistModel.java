@@ -62,6 +62,7 @@ public class PlaylistModel {
             return index;
         }
 
+
         Song moving = playlistSongs.get(index);
         Song other = playlistSongs.get(newIndex);
         playlistSongs.set(index, other);

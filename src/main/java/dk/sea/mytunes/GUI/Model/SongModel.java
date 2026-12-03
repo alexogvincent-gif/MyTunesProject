@@ -24,11 +24,6 @@ public class SongModel {
         filteredList = new FilteredList<>(songsToBeViewed);
     }
 
-    public ObservableList<Song> getSongsToBeViewed(){
-        return songsToBeViewed;
-    }
-
-
     public ObservableList<Song> getObservableSongs() {
         return filteredList;
     }
