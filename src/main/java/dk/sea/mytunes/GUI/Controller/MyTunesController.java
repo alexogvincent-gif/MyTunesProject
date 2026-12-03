@@ -85,6 +85,8 @@ public class MyTunesController implements Initializable {
 
     private Playlist selectPlaylist;
 
+    private Song playingSong;
+
 
 
     public MyTunesController(){
@@ -222,8 +224,8 @@ public class MyTunesController implements Initializable {
 
 
     @FXML
-
     public void btnClickPlay(ActionEvent actionEvent) {
+        playingSong = selectSong;
 
         // Displays a message if no song is selected
         if (selectSong == null) {
@@ -255,7 +257,11 @@ public class MyTunesController implements Initializable {
                 }
             });
 
-            currentPlayer.setOnEndOfMedia(() -> progBar.setProgress(0));
+            // Når sangen er færdig nulstilles progress bar og spiller næste sang i playlisten
+            currentPlayer.setOnEndOfMedia(() -> {
+                progBar.setProgress(0);
+                playNext(); // Her bliver der kaldt en metode som så vælger den næste sang i playlist tabellen
+            });
 
             currentPlayer.setOnError(() -> {
                 displayError(currentPlayer.getError());
@@ -265,6 +271,20 @@ public class MyTunesController implements Initializable {
 
         } catch (Exception e) {
             displayError(e);
+        }
+    }
+
+    /**
+     * Her spiller den næste sang i playlisten når en sang er slut.
+     * Den finder sangen der lige har spillet 'selectSong' i playlist tabellen og starter den næste.
+     * Når der så ikke er flere sange i playlisten at finde så stopper den med at spille sange.
+     */
+    private void playNext() {
+        int next = tblViewPlaylistSong.getItems().indexOf(playingSong) + 1;
+
+        if (next > 0 && next < tblViewPlaylistSong.getItems().size()) {
+            tblViewPlaylistSong.getSelectionModel().select(next);
+            btnClickPlay(null);
         }
     }
 
