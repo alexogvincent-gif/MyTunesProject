@@ -163,5 +163,24 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
     public void removeSongFromPlaylist(int id, int id1) {
 
     }
+
+    @Override
+    public void saveOrder(int playlistId, List<Song> songsInOrder) throws Exception {
+        String sql = "UPDATE SongsInPlaylist SET SortOrder = ? WHERE PlaylistId = ? AND SongId = ?";
+
+        try (Connection conn = dbConnector.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            int position = 1;
+            for (Song song : songsInOrder) {
+                stmt.setInt(1, position);
+                stmt.setInt(2, playlistId);
+                stmt.setInt(3, song.getId());
+                stmt.addBatch();
+                position++;
+            }
+            stmt.executeBatch();
+        }
+    }
 }
 

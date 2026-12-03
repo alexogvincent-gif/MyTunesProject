@@ -4,6 +4,7 @@ import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
 import dk.sea.mytunes.DAL.db.PlaylistDAO_DB;
+import javafx.collections.ObservableList;
 
 import java.io.IOException;
 import java.util.List;
@@ -50,5 +51,9 @@ public class PlaylistManager {
 
     public void removeSongFromPlaylist(Playlist playlist, Song song) {
         playlistDAO.removeSongFromPlaylist(playlist.getId(), song.getId());
+    }
+
+    public void saveOrder(Playlist playlist, List<Song> songsInOrder) throws Exception {
+        playlistDAO.saveOrder(playlist.getId(), songsInOrder);
     }
 }

@@ -67,7 +67,7 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Button fx:id="btnAddSongPlaylist" layoutX="835.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickAddSongToPlaylist" text="Add Song to Playlist" />
+      <Button fx:id="btnAddSongPlaylist" layoutX="836.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickAddSongToPlaylist" text="Add Song to Playlist" />
       <Button fx:id="btnRemoveSongPlaylist" layoutX="793.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickRemoveSongFromPlaylist" text="Remove Song From Playlist" />
       <HBox alignment="CENTER" layoutX="250.0" layoutY="660.0" prefHeight="48.0" prefWidth="500.0" spacing="22" styleClass="player-bar">
          <children>
@@ -77,5 +77,7 @@
          </children>
       </HBox>
       <Button fx:id="btnCreatePlaylist" layoutX="479.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickCreatePlaylist" text="Create Playlist" />
+      <Button fx:id="btnMoveSongUp" layoutX="1000.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickMoveSongUp" text="🡅" />
+      <Button fx:id="btnMoveSongDown" layoutX="1000.0" layoutY="127.0" mnemonicParsing="false" onAction="#btnClickMoveSongDown" text="🡇" />
    </children>
 </AnchorPane>

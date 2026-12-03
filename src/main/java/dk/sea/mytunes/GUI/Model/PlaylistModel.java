@@ -58,5 +58,20 @@ public class PlaylistModel {
         playlistManager.addSongsToPlaylist(playlist, song);
         playlistSongs.add(song);
     }
+
+    public int moveSong(Playlist playlist, int index, int direction) throws Exception {
+        int newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= playlistSongs.size()) {
+            return index;
+        }
+
+        Song moving = playlistSongs.get(index);
+        Song other = playlistSongs.get(newIndex);
+        playlistSongs.set(index, other);
+        playlistSongs.set(newIndex, moving);
+
+        playlistManager.saveOrder(playlist, playlistSongs);
+        return (newIndex);
+    }
 }
 
