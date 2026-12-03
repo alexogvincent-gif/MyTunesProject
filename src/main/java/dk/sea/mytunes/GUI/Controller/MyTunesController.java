@@ -352,24 +352,29 @@ public class  MyTunesController implements Initializable {
     @FXML
     public void btnClickDeletePlaylist(ActionEvent actionEvent) throws IOException {
         Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/DeleteAccept.fxml"));
-        Parent root = fxmlLoader.load();
+        if (selectedPlaylist == null) {
+            displayError(new Exception("Select a playlist first"));
+        }
+        else {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/DeleteAccept.fxml"));
+            Parent root = fxmlLoader.load();
 
+            Stage stage = new Stage();
+            stage.setTitle("Conformation");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            DeleteController controller = fxmlLoader.getController();
 
+            if(controller.isConfirmed()) {
+                try {
+                    playlistModel.deletePlaylist(selectedPlaylist);
+                    ;
+                } catch (Exception e) {
+                    displayError(e);
+                }
 
-        Stage stage = new Stage();
-        stage.setTitle("Conformation");
-        stage.setScene(new Scene(root));
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.showAndWait();
-        DeleteController controller = fxmlLoader.getController();
-        if(controller.isConfirmed()){
-            try {
-                playlistModel.deletePlaylist(selectedPlaylist);;
-            } catch (Exception e) {
-                displayError(e);
             }
-
         }
     }
 
