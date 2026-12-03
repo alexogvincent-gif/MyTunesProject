@@ -73,6 +73,7 @@ public class SongModel {
             boolean titleMatch = title.isEmpty() || song.getTitle().toLowerCase().contains(title);
             boolean artistMatch = artist.isEmpty() || song.getArtist().toLowerCase().contains(artist);
             return titleMatch && artistMatch;
+
         });
     }
 }
