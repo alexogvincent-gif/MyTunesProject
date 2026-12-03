@@ -69,7 +69,7 @@
       </Label>
       <Button fx:id="btnAddSongPlaylist" layoutX="836.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickAddSongToPlaylist" text="Add Song to Playlist" />
       <Button fx:id="btnRemoveSongPlaylist" layoutX="793.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickRemoveSongFromPlaylist" text="Remove Song From Playlist" />
-      <HBox alignment="CENTER" layoutX="250.0" layoutY="660.0" prefHeight="48.0" prefWidth="500.0" spacing="22" styleClass="player-bar">
+      <HBox alignment="CENTER" layoutX="288.0" layoutY="662.0" prefHeight="48.0" prefWidth="500.0" spacing="22" styleClass="player-bar">
          <children>
             <Button fx:id="btnPlay" mnemonicParsing="false" onAction="#btnClickPlay" styleClass="icon-btn, play-btn" />
             <Button fx:id="btnPause" mnemonicParsing="false" onAction="#btnClickPause" styleClass="icon-btn, pause-btn" />

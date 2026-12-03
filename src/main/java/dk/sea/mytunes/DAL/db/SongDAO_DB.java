@@ -88,9 +88,6 @@ public class SongDAO_DB implements ISongDataAccess {
             stmt.setString(5, song.getFilePath());
             stmt.setInt(6, song.getId());
 
-            int rows = stmt.executeUpdate();
-
-            System.out.println("3: rows updated: " + rows);
         }
     }
 
