@@ -13,15 +13,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.File;
 import java.net.URISyntaxException;
@@ -70,6 +68,9 @@ public class  MyTunesController implements Initializable {
 
     @FXML
     private TableColumn<Song, Integer> colLengthPlaylist;
+
+    @FXML
+    private ProgressBar progBar;
 
     private PlaylistModel playlistModel;
 
@@ -233,6 +234,14 @@ public class  MyTunesController implements Initializable {
 
             Media media = new Media(file.toURI().toString());
             currentPlayer = new MediaPlayer(media);
+            currentPlayer.currentTimeProperty().addListener((obs, oldTime, newTime) -> {
+                Duration total = currentPlayer.getTotalDuration();
+                if (total != null && total.greaterThan(Duration.ZERO)) {
+                    progBar.setProgress(newTime.toMillis() / total.toMillis());
+                }
+            });
+
+            currentPlayer.setOnEndOfMedia(() -> progBar.setProgress(0));
 
             currentPlayer.setOnError(() -> {
                 displayError(currentPlayer.getError());
