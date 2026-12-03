@@ -79,5 +79,6 @@
       <Button fx:id="btnCreatePlaylist" layoutX="479.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickCreatePlaylist" text="Create Playlist" />
       <Button fx:id="btnMoveSongUp" layoutX="1000.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickMoveSongUp" text="🡅" />
       <Button fx:id="btnMoveSongDown" layoutX="1000.0" layoutY="127.0" mnemonicParsing="false" onAction="#btnClickMoveSongDown" text="🡇" />
+      <Button fx:id="btnDeletePlaylist" layoutX="479.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickDeletePlaylist" text="Delete Playlist" />
    </children>
 </AnchorPane>

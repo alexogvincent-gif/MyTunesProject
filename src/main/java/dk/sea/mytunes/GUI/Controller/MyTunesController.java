@@ -319,4 +319,19 @@ public class  MyTunesController implements Initializable {
             displayError(e);
         }
     }
+
+    @FXML
+    public void btnClickDeletePlaylist(ActionEvent actionEvent) {
+        Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+        if (selectedPlaylist == null) {
+            displayError(new Exception("Select a playlist first"));
+            return;
+        }
+        try {
+            playlistModel.deletePlaylist(selectedPlaylist);
+        } catch (Exception e) {
+            displayError(e);
+        }
+    }
+
 }

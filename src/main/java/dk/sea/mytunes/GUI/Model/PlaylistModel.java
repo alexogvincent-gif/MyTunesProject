@@ -73,5 +73,11 @@ public class PlaylistModel {
         playlistManager.saveOrder(playlist, playlistSongs);
         return (newIndex);
     }
+
+    public void deletePlaylist(Playlist playlist) throws Exception {
+        playlistManager.deletePlaylist(playlist);
+        playlistsToBeViewed.remove(playlist);
+        playlistSongs.clear();
+    }
 }
 

@@ -56,4 +56,7 @@ public class PlaylistManager {
     public void saveOrder(Playlist playlist, List<Song> songsInOrder) throws Exception {
         playlistDAO.saveOrder(playlist.getId(), songsInOrder);
     }
+    public void deletePlaylist(Playlist playlist) throws Exception {
+        playlistDAO.deletePlaylist(playlist);
+    }
 }
