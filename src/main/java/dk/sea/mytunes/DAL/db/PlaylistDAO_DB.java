@@ -57,15 +57,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
-        String sql = "DELETE FROM Playlist WHERE Id = ?";
-
-        //Connects to the DB
-        try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            //puts the id into the ? so it knows which one to delete
-            stmt.setInt(1, playlist.getId());
-            stmt.executeUpdate();
+        try(Connection conn = dbConnector.getConnection() ) {
+            conn.setAutoCommit(false);
+            try {
+                    String sql = "DELETE FROM SongsInPlaylist WHERE PlaylistId = ?";
+                    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                    stmt.setInt(1, playlist.getId());
+                    stmt.executeUpdate();
+                    }
+                String sql2 = "DELETE FROM Playlist WHERE Id = ?";
+                    try (PreparedStatement stmt = conn.prepareStatement(sql2)) {
+                    stmt.setInt(1, playlist.getId());
+                    stmt.executeUpdate();
+                    }
+                conn.commit();
+                }
+            catch (Exception e) {
+                    conn.rollback();
+                    throw e;
+                }
         }
     }
 

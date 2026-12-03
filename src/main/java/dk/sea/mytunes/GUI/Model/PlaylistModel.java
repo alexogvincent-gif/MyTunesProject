@@ -58,5 +58,10 @@ public class PlaylistModel {
         playlistManager.addSongsToPlaylist(playlist, song);
         playlistSongs.add(song);
     }
+    public void deletePlaylist(Playlist playlist) throws Exception {
+        playlistManager.deletePlaylist(playlist);
+        playlistsToBeViewed.remove(playlist);
+        playlistSongs.clear();
+    }
 }
 
