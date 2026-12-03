@@ -87,7 +87,7 @@ public class SongDAO_DB implements ISongDataAccess {
             stmt.setInt(4, song.getLength());
             stmt.setString(5, song.getFilePath());
             stmt.setInt(6, song.getId());
-
+            stmt.executeUpdate();
         }
     }
 
