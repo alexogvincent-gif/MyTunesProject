@@ -56,15 +56,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
-        String sql = "DELETE FROM Playlist WHERE Id = ?";
-
-        //Connects to the DB
-        try (Connection conn = dbConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            //puts the id into the ? so it knows which one to delete
-            stmt.setInt(1, playlist.getId());
-            stmt.executeUpdate();
+        try(Connection conn = dbConnector.getConnection() ) {
+            conn.setAutoCommit(false);
+            try {
+                    String sql = "DELETE FROM SongsInPlaylist WHERE PlaylistId = ?";
+                    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                    stmt.setInt(1, playlist.getId());
+                    stmt.executeUpdate();
+                    }
+                String sql2 = "DELETE FROM Playlist WHERE Id = ?";
+                    try (PreparedStatement stmt = conn.prepareStatement(sql2)) {
+                    stmt.setInt(1, playlist.getId());
+                    stmt.executeUpdate();
+                    }
+                conn.commit();
+                }
+            catch (Exception e) {
+                    conn.rollback();
+                    throw e;
+                }
         }
     }
 
@@ -86,7 +96,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             if (rs.next()) {
                 id = rs.getInt(1);
             }
-            Playlist addedPlaylist = new Playlist(id, playlistName);
+            Playlist addedPlaylist = new Playlist(id,playlistName);
             return addedPlaylist;
         }
     }
@@ -104,25 +114,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 ORDER BY SortOrder
                 """;
         try (Connection conn = dbConnector.getConnection()) {
-            PreparedStatement stmt = conn.prepareStatement(sql);
+           PreparedStatement stmt = conn.prepareStatement(sql);
 
-            stmt.setInt(1, playlistId);
-            try (ResultSet rs = stmt.executeQuery()) {
+           stmt.setInt(1,playlistId);
+           try(ResultSet rs = stmt.executeQuery()) {
 
 
-                while (rs.next()) {
+               while (rs.next()) {
 
-                    int id = rs.getInt("Id");
-                    String title = rs.getString("Title");
-                    String artist = rs.getString("Artist");
-                    String category = rs.getString("Category");
-                    int length = rs.getInt("Length");
-                    String filePath = rs.getString("filePath");
+                   int id = rs.getInt("Id");
+                   String title = rs.getString("Title");
+                   String artist = rs.getString("Artist");
+                   String category = rs.getString("Category");
+                   int length = rs.getInt("Length");
+                   String filePath = rs.getString("filePath");
 
-                    Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
-                    songs.add(song);
-                }
-            }
+                   Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
+                   songs.add(song);
+               }
+           }
         }
 
         return songs;
@@ -178,11 +188,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
+
+    @Override
+    public void saveOrder(int playlistId, List<Song> songsInOrder) throws Exception {
+        String sql = "UPDATE SongsInPlaylist SET SortOrder = ? WHERE PlaylistId = ? AND SongId = ?";
+
+        try (Connection conn = dbConnector.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            int position = 1;
+            for (Song song : songsInOrder) {
+                stmt.setInt(1, position);
+                stmt.setInt(2, playlistId);
+                stmt.setInt(3, song.getId());
+                stmt.addBatch();
+                position++;
+            }
+            stmt.executeBatch();
+        }
     }
-    }
-
-
-
-
-
+}
 

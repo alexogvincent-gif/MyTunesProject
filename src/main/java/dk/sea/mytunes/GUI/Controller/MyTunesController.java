@@ -12,10 +12,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -27,6 +24,12 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class  MyTunesController implements Initializable {
+    @FXML
+    public Button btnMoveSongUp;
+
+    @FXML
+    public Button btnMoveSongDown;
+
     @FXML
     private TableView<Song> tblViewSong;
 
@@ -296,4 +299,48 @@ public class  MyTunesController implements Initializable {
             displayError(e);
         }
     }
+
+    @FXML
+    public void btnClickMoveSongUp(ActionEvent actionEvent) {
+        System.out.println("clicked up");
+        moveSelectedSong(-1);
+    }
+
+    @FXML
+    public void btnClickMoveSongDown(ActionEvent actionEvent) {
+        moveSelectedSong(1);
+    }
+
+    private void moveSelectedSong(int direction) {
+        Playlist playlist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+        int index = tblViewPlaylistSong.getSelectionModel().getSelectedIndex();
+
+        if (playlist == null || index < 0) {
+            displayError(new Exception("Select a playlist and a song in it first"));
+            return;
+        }
+
+        try {
+            int newIndex = playlistModel.moveSong(playlist, index, direction);
+            tblViewPlaylist.getSelectionModel().select(playlist);
+            tblViewPlaylistSong.getSelectionModel().select(newIndex);
+        } catch (Exception e) {
+            displayError(e);
+        }
+    }
+
+    @FXML
+    public void btnClickDeletePlaylist(ActionEvent actionEvent) {
+        Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+        if (selectedPlaylist == null) {
+            displayError(new Exception("Select a playlist first"));
+            return;
+        }
+        try {
+            playlistModel.deletePlaylist(selectedPlaylist);
+        } catch (Exception e) {
+            displayError(e);
+        }
+    }
+
 }

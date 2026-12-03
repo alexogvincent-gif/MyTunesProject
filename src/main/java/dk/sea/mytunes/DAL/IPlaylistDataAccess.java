@@ -20,4 +20,6 @@ public interface IPlaylistDataAccess {
     void addSongsToPlaylist(int playlistId, int songId)throws Exception;
 
     void removeSongFromPlaylist(Playlist playlist, Song song);
+
+    void saveOrder(int playlistId, List<Song> songsInOrder) throws Exception;
 }

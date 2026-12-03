@@ -13,8 +13,14 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="724.0" prefWidth="1075.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.MyTunesController">
    <children>
-      <TextField fx:id="txtSong" layoutX="51.0" layoutY="68.0" promptText="Search for songs" />
-      <TextField fx:id="txtArtist" layoutX="51.0" layoutY="111.0" promptText="Search for artists" />
+      <TextField fx:id="txtSong" layoutX="51.0" layoutY="68.0" promptText="Search for songs">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font></TextField>
+      <TextField fx:id="txtArtist" layoutX="51.0" layoutY="111.0" promptText="Search for artists">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font></TextField>
       <Button fx:id="btnAddSong" layoutX="289.0" layoutY="45.0" mnemonicParsing="false" onAction="#btnClickAddSong" text="Add Song" />
       <Button fx:id="btnDeleteSong" layoutX="274.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickDeleteSong" text="Delete Song" />
       <Button fx:id="btnUpdateSong" layoutX="263.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickUpdateSong" text="Update Songs" />
@@ -51,17 +57,17 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Label alignment="CENTER" layoutX="150.0" layoutY="9.0" prefHeight="39.0" prefWidth="142.0" text="All song">
+      <Label alignment="CENTER" layoutX="150.0" layoutY="9.0" prefHeight="39.0" prefWidth="142.0" text="All song" textFill="WHITE">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" layoutX="723.0" layoutY="29.0" prefHeight="39.0" prefWidth="170.0" text="Songs in Playlist">
+      <Label alignment="CENTER" layoutX="723.0" layoutY="29.0" prefHeight="39.0" prefWidth="170.0" text="Songs in Playlist" textFill="WHITE">
          <font>
-            <Font size="20.0" />
+            <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Button fx:id="btnAddSongPlaylist" layoutX="835.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickAddSongToPlaylist" text="Add Song to Playlist" />
+      <Button fx:id="btnAddSongPlaylist" layoutX="836.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickAddSongToPlaylist" text="Add Song to Playlist" />
       <Button fx:id="btnRemoveSongPlaylist" layoutX="793.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickRemoveSongFromPlaylist" text="Remove Song From Playlist" />
       <HBox alignment="CENTER" layoutX="250.0" layoutY="660.0" prefHeight="48.0" prefWidth="500.0" spacing="22" styleClass="player-bar">
          <children>
@@ -71,5 +77,8 @@
          </children>
       </HBox>
       <Button fx:id="btnCreatePlaylist" layoutX="479.0" layoutY="124.0" mnemonicParsing="false" onAction="#btnClickCreatePlaylist" text="Create Playlist" />
+      <Button fx:id="btnMoveSongUp" layoutX="1000.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickMoveSongUp" text="🡅" />
+      <Button fx:id="btnMoveSongDown" layoutX="1000.0" layoutY="127.0" mnemonicParsing="false" onAction="#btnClickMoveSongDown" text="🡇" />
+      <Button fx:id="btnDeletePlaylist" layoutX="479.0" layoutY="84.0" mnemonicParsing="false" onAction="#btnClickDeletePlaylist" text="Delete Playlist" />
    </children>
 </AnchorPane>
