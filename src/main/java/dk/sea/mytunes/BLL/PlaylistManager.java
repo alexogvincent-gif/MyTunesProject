@@ -48,7 +48,7 @@ public class PlaylistManager {
         playlistDAO.addSongsToPlaylist(playlist.getId(), song.getId());
     }
 
-    public void removeSongFromPlaylist(Playlist playlist, Song song) {
-        playlistDAO.removeSongFromPlaylist(playlist.getId(), song.getId());
+    public void removeSongFromPlaylist(Playlist playlist,Song song) throws Exception {
+      playlistDAO.removeSongFromPlaylist(playlist,song);
     }
 }

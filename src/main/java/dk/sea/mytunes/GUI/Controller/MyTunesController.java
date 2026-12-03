@@ -2,7 +2,6 @@ package dk.sea.mytunes.GUI.Controller;
 
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
-import dk.sea.mytunes.BLL.PlaylistManager;
 import dk.sea.mytunes.GUI.Model.PlaylistModel;
 import dk.sea.mytunes.GUI.Model.SongModel;
 import dk.sea.mytunes.GUI.Styler;
@@ -24,7 +23,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -268,7 +266,18 @@ public class  MyTunesController implements Initializable {
     }
 
     public void btnClickRemoveSongFromPlaylist(ActionEvent actionEvent) {
+     Song selectedSong = tblViewPlaylistSong.getSelectionModel().getSelectedItem();
+     Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
+     if (selectedSong !=null && selectedPlaylist != null ){
+         try {
+             playlistModel.removeSongFromPlaylist(selectedPlaylist, selectedSong);
+         } catch (Exception e) {
+             throw new RuntimeException(e);
+         }
+
+     }
     }
+
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
         try {

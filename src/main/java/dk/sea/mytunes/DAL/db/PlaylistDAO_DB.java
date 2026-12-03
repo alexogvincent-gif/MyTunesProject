@@ -4,7 +4,6 @@ import com.microsoft.sqlserver.jdbc.SQLServerException;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
-import javafx.fxml.FXMLLoader;
 
 import java.io.IOException;
 import java.sql.*;
@@ -36,7 +35,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 String name = rs.getString("Name");
 
 
-                Playlist playlist = new Playlist(id,name);
+                Playlist playlist = new Playlist(id, name);
                 playlists.add(playlist);
             }
         }
@@ -87,7 +86,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             if (rs.next()) {
                 id = rs.getInt(1);
             }
-            Playlist addedPlaylist = new Playlist(id,playlistName);
+            Playlist addedPlaylist = new Playlist(id, playlistName);
             return addedPlaylist;
         }
     }
@@ -105,25 +104,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 ORDER BY SortOrder
                 """;
         try (Connection conn = dbConnector.getConnection()) {
-           PreparedStatement stmt = conn.prepareStatement(sql);
+            PreparedStatement stmt = conn.prepareStatement(sql);
 
-           stmt.setInt(1,playlistId);
-           try(ResultSet rs = stmt.executeQuery()) {
+            stmt.setInt(1, playlistId);
+            try (ResultSet rs = stmt.executeQuery()) {
 
 
-               while (rs.next()) {
+                while (rs.next()) {
 
-                   int id = rs.getInt("Id");
-                   String title = rs.getString("Title");
-                   String artist = rs.getString("Artist");
-                   String category = rs.getString("Category");
-                   int length = rs.getInt("Length");
-                   String filePath = rs.getString("filePath");
+                    int id = rs.getInt("Id");
+                    String title = rs.getString("Title");
+                    String artist = rs.getString("Artist");
+                    String category = rs.getString("Category");
+                    int length = rs.getInt("Length");
+                    String filePath = rs.getString("filePath");
 
-                   Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
-                   songs.add(song);
-               }
-           }
+                    Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
+                    songs.add(song);
+                }
+            }
         }
 
         return songs;
@@ -131,37 +130,59 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public void addSongsToPlaylist(int playlistId, int songId) throws Exception {
-         String sql = "INSERT INTO SongsInPlaylist (PlaylistId,SongId, SortOrder) VALUES ( ?, ?, ?)";
-         try (Connection conn = dbConnector.getConnection()) {
-             PreparedStatement stmt = conn.prepareStatement(sql);
+        String sql = "INSERT INTO SongsInPlaylist (PlaylistId,SongId, SortOrder) VALUES ( ?, ?, ?)";
+        try (Connection conn = dbConnector.getConnection()) {
+            PreparedStatement stmt = conn.prepareStatement(sql);
 
-             stmt.setInt(1,playlistId);
-             stmt.setInt(2,songId);
-             stmt.setInt(3,getNextPosition(playlistId));
+            stmt.setInt(1, playlistId);
+            stmt.setInt(2, songId);
+            stmt.setInt(3, getNextPosition(playlistId));
 
-             stmt.executeUpdate();
-         }
-         
+            stmt.executeUpdate();
+        }
+
 
     }
 
-    private int getNextPosition(int playlistId) throws  Exception {
+    private int getNextPosition(int playlistId) throws Exception {
         String sql = "SELECT MAX(SortOrder) FROM SongsInPlaylist WHERE PlaylistId = ?";
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql);
 
-            stmt.setInt(1,playlistId);
+            stmt.setInt(1, playlistId);
             ResultSet rs = stmt.executeQuery();
-            if (rs.next()){
-                return rs.getInt(1)+1;
+            if (rs.next()) {
+                return rs.getInt(1) + 1;
             }
         }
         return 0;
     }
 
     @Override
-    public void removeSongFromPlaylist(int id, int id1) {
-
+    public void removeSongFromPlaylist(Playlist playlist, Song song) {
+        try (Connection connPlaylist = dbConnector.getConnection()) {
+            connPlaylist.setAutoCommit(false);
+            try {
+                String sqlRemove = "DELETE FROM SongsInPlaylist WHERE SongId = ? AND PlaylistId = ?";
+                try (PreparedStatement stmt = connPlaylist.prepareStatement(sqlRemove)) {
+                    stmt.setInt(1, song.getId());
+                    stmt.setInt(2,playlist.getId());
+                    stmt.executeUpdate();
+                }
+                connPlaylist.commit();
+            }
+            catch (Exception e){
+                connPlaylist.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
-}
+    }
+
+
+
+
+
 

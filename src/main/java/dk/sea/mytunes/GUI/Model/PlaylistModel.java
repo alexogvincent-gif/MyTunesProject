@@ -44,13 +44,10 @@ public class PlaylistModel {
         playlistsToBeViewed.add(addedPlaylist);
     }
 
-    public void loadPlaylist(Playlist playlist) throws Exception {
-        playlistSongs.setAll(playlistSongs);
-    }
 
-    public void removeSongFromPlaylist(Playlist playlist, Song song) {
+    public void removeSongFromPlaylist(Playlist playlist, Song song) throws Exception {
         playlistManager.removeSongFromPlaylist(playlist, song);
-        playlistSongs.remove(playlist);
+        playlistSongs.remove(song);
     }
 
 
