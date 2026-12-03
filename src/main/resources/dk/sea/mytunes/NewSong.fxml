@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.NewSongController" stylesheets="@style.css">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.NewSongController">
    <children>
       <GridPane alignment="CENTER" layoutX="86.0" layoutY="70.0" prefHeight="218.0" prefWidth="428.0">
         <columnConstraints>
@@ -25,11 +25,26 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <TextField fx:id="txtSongTitle" promptText="Song Name" />
-            <TextField fx:id="txtArtist" promptText="Artist" GridPane.rowIndex="1" />
-            <TextField fx:id="txtCategory" promptText="Category" GridPane.rowIndex="2" />
-            <TextField fx:id="txtLength" promptText="Length" GridPane.rowIndex="3" />
-            <TextField fx:id="txtFilepath" promptText="Filepath" GridPane.rowIndex="4" />
+            <TextField fx:id="txtSongTitle" promptText="Song Name">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></TextField>
+            <TextField fx:id="txtArtist" promptText="Artist" GridPane.rowIndex="1">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></TextField>
+            <TextField fx:id="txtCategory" promptText="Category" GridPane.rowIndex="2">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></TextField>
+            <TextField fx:id="txtLength" promptText="Length" GridPane.rowIndex="3">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></TextField>
+            <TextField fx:id="txtFilepath" promptText="Filepath" GridPane.rowIndex="4">
+               <font>
+                  <Font name="System Bold Italic" size="12.0" />
+               </font></TextField>
             <Button fx:id="btnFindFile" mnemonicParsing="false" onAction="#btnClickFindFile" prefHeight="31.0" prefWidth="112.0" text="Find file" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <GridPane.margin>
                   <Insets left="50.0" />
@@ -38,9 +53,9 @@
          </children>
       </GridPane>
       <Button fx:id="btnDone" layoutX="458.0" layoutY="328.0" mnemonicParsing="false" onAction="#btnClickDone" prefHeight="31.0" prefWidth="112.0" text="Done" />
-      <Text layoutX="221.0" layoutY="53.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Song">
+      <Text fill="WHITE" layoutX="216.0" layoutY="53.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Song">
          <font>
-            <Font size="36.0" />
+            <Font name="System Bold" size="36.0" />
          </font>
       </Text>
    </children>
