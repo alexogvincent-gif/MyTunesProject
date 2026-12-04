@@ -9,7 +9,7 @@ import java.util.List;
 
 public class SongManager {
 
-    private SongSearcher songSearcher = new SongSearcher();
+
     private ISongDataAccess songDAO;
 
     public SongManager() throws IOException {
@@ -19,14 +19,6 @@ public class SongManager {
     //Retrieves all songs from the data access layer (DAL)
     public List<Song> getAllSongs() throws Exception {
         return songDAO.getAllSongs();
-    }
-
-    //Adds a new song and returns the created song with its database ID
-    public List<Song> searchSongs(String query) throws Exception {
-        List<Song> allSongs = getAllSongs();
-        List<Song> searchResult = songSearcher.search(allSongs, query);
-
-        return searchResult;
     }
 
     public Song addSong(Song newSong) throws Exception {

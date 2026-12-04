@@ -31,7 +31,7 @@ public class UpdateSongController {
     }
 
     @FXML
-    private void btnClickUpdateFile(ActionEvent actionEvent) throws Exception {
+    private void btnClickUpdateFile(ActionEvent actionEvent){
         try {
             Song updated = new Song(song.getId(), txtSongTitle.getText(), txtArtist.getText(), txtCategory.getText(), Integer.parseInt(txtLength.getText()), txtFilepath.getText());
 

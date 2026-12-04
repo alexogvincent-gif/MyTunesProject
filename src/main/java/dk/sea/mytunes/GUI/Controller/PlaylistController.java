@@ -40,10 +40,4 @@ public class PlaylistController {
 
     }
 
-    private void displayError(Throwable t) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText(t.getMessage());
-        alert.showAndWait();
-    }
 }

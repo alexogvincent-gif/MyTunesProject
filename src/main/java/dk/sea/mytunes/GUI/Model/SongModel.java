@@ -6,8 +6,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 
-import java.util.List;
-
 public class SongModel {
 
     private FilteredList<Song> filteredList;
@@ -40,7 +38,6 @@ public class SongModel {
 
     public void updateSong(Song songTobeUpdated) throws Exception {
         songManager.updateSong(songTobeUpdated);
-
         for (int i = 0; i < songsToBeViewed.size(); i++) {
             if (songsToBeViewed.get(i).getId() == songTobeUpdated.getId()) {
                 songsToBeViewed.set(i, songTobeUpdated);
@@ -48,6 +45,7 @@ public class SongModel {
             }
         }
     }
+
     public void search(String titleQuery, String artistQuery) {
 
         //Makes the title search work even if it is empty or has capital letters

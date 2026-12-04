@@ -16,9 +16,7 @@ public class SongDAO_DB implements ISongDataAccess {
     private DBConnector dbConnector = new DBConnector();
 
     public SongDAO_DB() throws IOException {
-
     }
-
 
     @Override
     public List<Song> getAllSongs() throws Exception {
