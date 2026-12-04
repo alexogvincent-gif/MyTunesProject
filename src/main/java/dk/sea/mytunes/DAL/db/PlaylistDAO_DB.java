@@ -176,19 +176,18 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 String sqlRemove = "DELETE FROM SongsInPlaylist WHERE SongId = ? AND PlaylistId = ?";
                 try (PreparedStatement stmt = connPlaylist.prepareStatement(sqlRemove)) {
                     stmt.setInt(1, song.getId());
-                    stmt.setInt(2,playlist.getId());
+                    stmt.setInt(2, playlist.getId());
                     stmt.executeUpdate();
                 }
                 connPlaylist.commit();
-            }
-            catch (Exception e){
+            } catch (Exception e) {
                 connPlaylist.rollback();
                 throw e;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
+    }
 
     @Override
     public void saveOrder(int playlistId, List<Song> songsInOrder) throws Exception {
