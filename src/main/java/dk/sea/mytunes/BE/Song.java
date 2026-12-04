@@ -2,6 +2,7 @@ package dk.sea.mytunes.BE;
 
 public class Song {
 
+    //Variables
     private int id;
     private String title;
     private String artist;
@@ -9,7 +10,7 @@ public class Song {
     private int length;
     private String filePath;
 
-
+    //Constructor
     public Song(int id, String title, String artist, String category, int length, String filePath) {
         this.id = id;
         this.title = title;
@@ -18,6 +19,7 @@ public class Song {
         this.length = length;
         this.filePath = filePath;
     }
+    //Getters and setters
 
     public int getId() { return id; }
 
@@ -53,6 +55,7 @@ public class Song {
 
     public String getFilePath() { return filePath; }
 
+    //toString method
     @Override
     public String toString() {
         return "Song{" +

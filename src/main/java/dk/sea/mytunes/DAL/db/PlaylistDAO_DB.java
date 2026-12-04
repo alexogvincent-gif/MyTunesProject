@@ -1,6 +1,5 @@
 package dk.sea.mytunes.DAL.db;
 
-import com.microsoft.sqlserver.jdbc.SQLServerException;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.DAL.IPlaylistDataAccess;
@@ -11,17 +10,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlaylistDAO_DB implements IPlaylistDataAccess {
+    //creates a connection through the DBConnector
     private DBConnector dbConnector = new DBConnector();
 
+    //Constructor
     public PlaylistDAO_DB() throws IOException {
     }
-
 
     @Override
     public List<Playlist> getAllPlaylists() throws Exception {
         List<Playlist> playlists = new ArrayList<>();
 
-
+        //Try-with-resources
         try (Connection conn = dbConnector.getConnection()) {
             Statement stmt = conn.createStatement();
 
@@ -30,8 +30,9 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             ResultSet rs = stmt.executeQuery(sql);
 
             while (rs.next()) {
-
+                //Gets all IDs of all playlists
                 int id = rs.getInt("Id");
+                //Gets all Names of all playlists
                 String name = rs.getString("Name");
 
 
@@ -42,8 +43,10 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         return playlists;
     }
 
+    //Try-with-resources
     @Override
     public void updatePlaylist(Playlist playlist) throws Exception {
+        //sql string and connecting to DB
         String sql = "UPDATE Playlist SET Name=? WHERE Id=?";
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -54,24 +57,30 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         }
     }
 
+    //try-with-resources
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception {
+    //DB connection, also sets autocommit to false meaning no permanent changes until .commit() or .rollback() is used
         try(Connection conn = dbConnector.getConnection() ) {
             conn.setAutoCommit(false);
             try {
+                //First statement
                     String sql = "DELETE FROM SongsInPlaylist WHERE PlaylistId = ?";
                     try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setInt(1, playlist.getId());
                     stmt.executeUpdate();
                     }
+                //Second statement
                 String sql2 = "DELETE FROM Playlist WHERE Id = ?";
                     try (PreparedStatement stmt = conn.prepareStatement(sql2)) {
                     stmt.setInt(1, playlist.getId());
                     stmt.executeUpdate();
                     }
+                //Commits to the DB
                 conn.commit();
                 }
             catch (Exception e) {
+                //Rolls back if there is an exception
                     conn.rollback();
                     throw e;
                 }
@@ -96,6 +105,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
             if (rs.next()) {
                 id = rs.getInt(1);
             }
+            //Creates the new playlist and returns it
             Playlist addedPlaylist = new Playlist(id,playlistName);
             return addedPlaylist;
         }
@@ -113,6 +123,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                 
                 ORDER BY SortOrder
                 """;
+        //Connect to DB
         try (Connection conn = dbConnector.getConnection()) {
            PreparedStatement stmt = conn.prepareStatement(sql);
 
@@ -121,7 +132,7 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
 
                while (rs.next()) {
-
+                   //Gets song information
                    int id = rs.getInt("Id");
                    String title = rs.getString("Title");
                    String artist = rs.getString("Artist");
@@ -129,7 +140,8 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
                    int length = rs.getInt("Length");
                    String filePath = rs.getString("filePath");
 
-                   Song song = new Song(id, title, artist, category, length, filePath);  // 2. lav sangen
+                   //Creates song and adds it to the list
+                   Song song = new Song(id, title, artist, category, length, filePath);
                    songs.add(song);
                }
            }
@@ -140,10 +152,12 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
 
     @Override
     public void addSongsToPlaylist(int playlistId, int songId) throws Exception {
+        //sql string and DB connection
         String sql = "INSERT INTO SongsInPlaylist (PlaylistId,SongId, SortOrder) VALUES ( ?, ?, ?)";
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql);
 
+            //Sets values in the sql string to these
             stmt.setInt(1, playlistId);
             stmt.setInt(2, songId);
             stmt.setInt(3, getNextPosition(playlistId));
@@ -155,13 +169,16 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
     }
 
     private int getNextPosition(int playlistId) throws Exception {
+        //sql string and DB connection
         String sql = "SELECT MAX(SortOrder) FROM SongsInPlaylist WHERE PlaylistId = ?";
         try (Connection conn = dbConnector.getConnection()) {
             PreparedStatement stmt = conn.prepareStatement(sql);
 
+            //inserts a value into the sql string
             stmt.setInt(1, playlistId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
+                //finds the max sort order
                 return rs.getInt(1) + 1;
             }
         }

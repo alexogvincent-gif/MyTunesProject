@@ -10,13 +10,17 @@ import java.sql.Connection;
 import java.util.Properties;
 
 public class DBConnector {
+
+    //Variables
     private static final String PROP_FILE = "config/database.settings";
     private SQLServerDataSource dataSource;
 
+    //Constructor
     public DBConnector() throws IOException {
+        //Opens the config so it can read
         Properties databaseProperties = new Properties();
         databaseProperties.load(new FileInputStream(new File(PROP_FILE)));
-
+        //Defining where to get the properties needed to connect
         dataSource = new SQLServerDataSource();
         dataSource.setServerName(databaseProperties.getProperty("Server"));
         dataSource.setDatabaseName(databaseProperties.getProperty("Database"));
@@ -29,7 +33,7 @@ public class DBConnector {
     public Connection getConnection() throws SQLServerException {
         return dataSource.getConnection();
     }
-
+    //Testing connection, returns true if connected and false if not
     public static void main(String[] args) throws Exception {
         DBConnector databaseConnector = new DBConnector();
 
