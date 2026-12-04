@@ -184,20 +184,25 @@ public class PlaylistDAO_DB implements IPlaylistDataAccess {
         }
         return 0;
     }
-
+    //Try-with-resources
     @Override
     public void removeSongFromPlaylist(Playlist playlist, Song song) {
+        //DB connection, autocommit turned off
         try (Connection connPlaylist = dbConnector.getConnection()) {
             connPlaylist.setAutoCommit(false);
             try {
+                //sql string that removes a song from a certain playlist
                 String sqlRemove = "DELETE FROM SongsInPlaylist WHERE SongId = ? AND PlaylistId = ?";
                 try (PreparedStatement stmt = connPlaylist.prepareStatement(sqlRemove)) {
+                    //Replaces the ? with the given information
                     stmt.setInt(1, song.getId());
                     stmt.setInt(2, playlist.getId());
                     stmt.executeUpdate();
                 }
+                //commits
                 connPlaylist.commit();
             } catch (Exception e) {
+                //Rolls back if there's an exception
                 connPlaylist.rollback();
                 throw e;
             }

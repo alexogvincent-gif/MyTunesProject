@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 public class DeleteController {
 private boolean confirmed;
 
+    //2 methods that depend on whether confirmed is true or false, used in MyTunesController
     public void btnClickYes(ActionEvent actionEvent) {
         confirmed = true;
 
@@ -25,6 +26,7 @@ private boolean confirmed;
 
     }
 
+    //getter
     public boolean isConfirmed() {
         return confirmed;
     }

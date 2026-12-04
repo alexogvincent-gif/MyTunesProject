@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface IPlaylistDataAccess {
 
+    //CRUD, getter, and saveOrder methods
     List<Playlist> getAllPlaylists() throws Exception;
 
     void updatePlaylist(Playlist playlist) throws Exception;

@@ -41,16 +41,20 @@ public class NewSongController {
     @FXML
     public void btnClickDone(ActionEvent actionEvent) {
 
+        //Closes the window
         Button source = (Button) actionEvent.getSource();
         Stage stage = (Stage) source.getScene().getWindow();
         stage.close();
 
+        //Checks for all required information
         if (!txtSongTitle.getText().isEmpty() && !txtArtist.getText().isEmpty() && !txtCategory.getText().isEmpty() && !txtLength.getText().isEmpty() && !txtFilepath.getText().isEmpty()) {
             try {
+                //Creates new song with all the entered text
                 Song newSong = new Song(-1, txtSongTitle.getText(), txtArtist.getText(), txtCategory.getText(), Integer.parseInt(txtLength.getText()), txtFilepath.getText());
                 songModel.addSong(newSong);
 
             } catch (Exception e) {
+                //Puts error if there is an exception
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setHeaderText(e.getMessage());
                 alert.showAndWait();
@@ -60,14 +64,19 @@ public class NewSongController {
 
     @FXML
     public void btnClickFindFile(ActionEvent actionEvent) {
+        //Creates filechooser
+        //Can only choose audio files
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Find file");
         fileChooser.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("Audio files", "*.mp3"));
 
+        //opens the explorer and identifies chosen file
         Stage window = (Stage) txtFilepath.getScene().getWindow();
         File chosenFile = fileChooser.showOpenDialog(window);
 
+        //Checks if there is a chosen file
+        //Adds file to the audio folder
         if (chosenFile != null) {
             try {
                 Path audioFolder = Path.of(AUDIO_FOLDER);
@@ -76,16 +85,17 @@ public class NewSongController {
                 Path newLocation = audioFolder.resolve(chosenFile.getName());
 
                 boolean alreadyInAudioFolder = chosenFile.toPath().toAbsolutePath().equals(newLocation.toAbsolutePath());
-
+                //Makes copy if there is already a file the chosen file
                 if (!alreadyInAudioFolder) {
                     Files.copy(chosenFile.toPath(), newLocation, StandardCopyOption.REPLACE_EXISTING);
                 }
-
+                //Gets name of the file
                 txtFilepath.setText(chosenFile.getName());
 
                 loadFileInfo(chosenFile);
 
             } catch (IOException e) {
+                //Error message if there is an exception
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setHeaderText("Could not copy file: " + e.getMessage());
                 alert.showAndWait();
@@ -94,14 +104,15 @@ public class NewSongController {
     }
 
     private void loadFileInfo(File file) {
+        //Creates media and a media player
         Media media = new Media(file.toURI().toString());
         MediaPlayer player = new MediaPlayer(media);
-
+        //Lambda expression that gets the metadata from the file
         player.setOnReady(() -> {
             String title = (String) media.getMetadata().get("title");
             String artist = (String) media.getMetadata().get("artist");
             String category = (String) media.getMetadata().get("category");
-
+            //Sets the title, artist, category, and length if it is not null
             if (title != null) {
                 txtSongTitle.setText(title);
             }
@@ -119,7 +130,7 @@ public class NewSongController {
 
             int seconds = (int) Math.round(media.getDuration().toSeconds());
             txtLength.setText(String.valueOf(seconds));
-
+            //disposes the player
             player.dispose();
         });
     }
