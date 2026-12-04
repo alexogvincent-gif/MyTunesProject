@@ -24,11 +24,6 @@ public class SongModel {
         filteredList = new FilteredList<>(songsToBeViewed);
     }
 
-    public ObservableList<Song> getSongsToBeViewed(){
-        return songsToBeViewed;
-    }
-
-
     public ObservableList<Song> getObservableSongs() {
         return filteredList;
     }
@@ -78,6 +73,7 @@ public class SongModel {
             boolean titleMatch = title.isEmpty() || song.getTitle().toLowerCase().contains(title);
             boolean artistMatch = artist.isEmpty() || song.getArtist().toLowerCase().contains(artist);
             return titleMatch && artistMatch;
+
         });
     }
 }

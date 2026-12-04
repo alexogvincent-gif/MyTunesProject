@@ -21,10 +21,11 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class  MyTunesController implements Initializable {
+public class MyTunesController implements Initializable {
     @FXML
     public Button btnMoveSongUp;
 
@@ -82,6 +83,10 @@ public class  MyTunesController implements Initializable {
 
     private Song selectSong;
 
+    private Playlist selectPlaylist;
+
+    private Song playingSong;
+
 
 
     public MyTunesController(){
@@ -125,23 +130,19 @@ public class  MyTunesController implements Initializable {
         );
 
         tblViewPlaylistSong.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            selectSong = newValue;
-
-        });
+            selectSong = newValue;});
 
         tblViewSong.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            selectSong = newValue;
-
-        });
+            selectSong = newValue;});
 
         tblViewPlaylist.setItems(playlistModel.getPlaylistsToBeViewed());
         tblViewPlaylistSong.setItems(playlistModel.getPlaylistSongs());
 
         tblViewPlaylist.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-
+            selectPlaylist = newValue;
 
             try {
-                playlistModel.showSongsInPlaylist(newValue);
+                playlistModel.showSongsInPlaylist(selectPlaylist);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -174,14 +175,25 @@ public class  MyTunesController implements Initializable {
     }
 
 
-    public void btnClickDeleteSong(ActionEvent actionEvent) {
+    public void btnClickDeleteSong(ActionEvent actionEvent) throws IOException {
         Song selectedSong = tblViewSong.getSelectionModel().getSelectedItem();
         if (selectedSong != null) {
-            try {
-                songModel.deleteSong(selectedSong);
-            } catch (Exception e) {
-                displayError(e);
-            }
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/DeleteAccept.fxml"));
+            Parent root = fxmlLoader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Confirmation");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            DeleteController controller = fxmlLoader.getController();
+           if(controller.isConfirmed()){
+               try {
+                   songModel.deleteSong(selectedSong);
+               } catch (Exception e) {
+                   displayError(e);
+           }
+           }
         }
     }
 
@@ -197,12 +209,13 @@ public class  MyTunesController implements Initializable {
             controller.setSongModel(songModel);
             controller.setSong(selectedSong);
 
-
             Stage stage = new Stage();
             stage.setTitle("Update Song");
             stage.setScene(Styler.createScene(root));
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.show();
+
+            tblViewPlaylist.getSelectionModel().clearSelection();
 
         } catch (Exception e) {
             displayError(e);
@@ -211,8 +224,8 @@ public class  MyTunesController implements Initializable {
 
 
     @FXML
-
     public void btnClickPlay(ActionEvent actionEvent) {
+        playingSong = selectSong;
 
         // Displays a message if no song is selected
         if (selectSong == null) {
@@ -228,7 +241,6 @@ public class  MyTunesController implements Initializable {
 
         }
 
-        // Error message if file cannot be found
         try {
             File file = new File("audio/" + selectSong.getFilePath());
             if (!file.exists()) {
@@ -245,7 +257,11 @@ public class  MyTunesController implements Initializable {
                 }
             });
 
-            currentPlayer.setOnEndOfMedia(() -> progBar.setProgress(0));
+            // Når sangen er færdig nulstilles progress bar og spiller næste sang i playlisten
+            currentPlayer.setOnEndOfMedia(() -> {
+                progBar.setProgress(0);
+                playNext(); // Her bliver der kaldt en metode som så vælger den næste sang i playlist tabellen
+            });
 
             currentPlayer.setOnError(() -> {
                 displayError(currentPlayer.getError());
@@ -255,6 +271,20 @@ public class  MyTunesController implements Initializable {
 
         } catch (Exception e) {
             displayError(e);
+        }
+    }
+
+    /**
+     * Her spiller den næste sang i playlisten når en sang er slut.
+     * Den finder sangen der lige har spillet 'selectSong' i playlist tabellen og starter den næste.
+     * Når der så ikke er flere sange i playlisten at finde så stopper den med at spille sange.
+     */
+    private void playNext() {
+        int next = tblViewPlaylistSong.getItems().indexOf(playingSong) + 1;
+
+        if (next > 0 && next < tblViewPlaylistSong.getItems().size()) {
+            tblViewPlaylistSong.getSelectionModel().select(next);
+            btnClickPlay(null);
         }
     }
 
@@ -283,16 +313,15 @@ public class  MyTunesController implements Initializable {
     public void btnClickRemoveSongFromPlaylist(ActionEvent actionEvent) {
      Song selectedSong = tblViewPlaylistSong.getSelectionModel().getSelectedItem();
      Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
-     if (selectedSong !=null && selectedPlaylist != null ){
-         try {
-             playlistModel.removeSongFromPlaylist(selectedPlaylist, selectedSong);
-         } catch (Exception e) {
-             throw new RuntimeException(e);
-         }
 
-     }
+        if (selectedSong !=null && selectedPlaylist != null ) {
+            try {
+                playlistModel.removeSongFromPlaylist(selectedPlaylist, selectedSong);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
-
 
     public void btnClickCreatePlaylist(ActionEvent actionEvent) {
         try {
@@ -314,7 +343,6 @@ public class  MyTunesController implements Initializable {
 
     @FXML
     public void btnClickMoveSongUp(ActionEvent actionEvent) {
-        System.out.println("clicked up");
         moveSelectedSong(-1);
     }
 
@@ -342,17 +370,34 @@ public class  MyTunesController implements Initializable {
     }
 
     @FXML
-    public void btnClickDeletePlaylist(ActionEvent actionEvent) {
-        Playlist selectedPlaylist = tblViewPlaylist.getSelectionModel().getSelectedItem();
-        if (selectedPlaylist == null) {
+    public void btnClickDeletePlaylist(ActionEvent actionEvent) throws IOException {
+
+        if (selectPlaylist == null) {
             displayError(new Exception("Select a playlist first"));
-            return;
         }
-        try {
-            playlistModel.deletePlaylist(selectedPlaylist);
-        } catch (Exception e) {
-            displayError(e);
+        else {
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/dk/sea/mytunes/DeleteAccept.fxml"));
+            Parent root = fxmlLoader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Confirmation");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+            DeleteController controller = fxmlLoader.getController();
+
+            if (controller.isConfirmed()) {
+                try {
+                    playlistModel.deletePlaylist(selectPlaylist);
+                    tblViewPlaylist.getSelectionModel().clearSelection();
+
+                } catch (Exception e) {
+                    displayError(e);
+                }
+
+            }
         }
     }
-
 }
+
+

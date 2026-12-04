@@ -1,11 +1,16 @@
 package dk.sea.mytunes;
 
+import dk.sea.mytunes.BE.Playlist;
+import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.Styler;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.stage.Stage;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.Objects;
 
 public class Main extends Application{
@@ -21,3 +26,4 @@ public class Main extends Application{
         launch(args);
     }
 }
+

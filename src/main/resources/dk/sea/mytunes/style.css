@@ -73,6 +73,11 @@
     -fx-background-color: #cc3b4d;
 }
 
+#btnYes,
+#btnNo {
+    -fx-font-size: 36px;
+}
+
 /* ====== Tabeller og lister ====== */
 .table-view, .list-view {
     -fx-background-color: #232325;
